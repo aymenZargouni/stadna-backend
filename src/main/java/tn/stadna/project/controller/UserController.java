@@ -1,4 +1,4 @@
-package tn.stadna.project.controller.userManagementController;
+package tn.stadna.project.controller;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -10,45 +10,45 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import tn.stadna.project.entities.Forum;
-import tn.stadna.project.services.userServices.ForumService;
+import tn.stadna.project.entities.User;
+import tn.stadna.project.services.UserService;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/forums")
-public class ForumController {
+@RequestMapping("/api/users")
+public class UserController {
 
-    private final ForumService forumService;
+    private final UserService userService;
 
-    public ForumController(ForumService forumService) {
-        this.forumService = forumService;
+    public UserController(UserService userService) {
+        this.userService = userService;
     }
 
     @GetMapping
-    public List<Forum> getAll() {
-        return forumService.getAll();
+    public List<User> getAll() {
+        return userService.getAll();
     }
 
     @GetMapping("/{id}")
-    public Forum getById(@PathVariable Long id) {
-        return forumService.getById(id);
+    public User getById(@PathVariable Long id) {
+        return userService.getById(id);
     }
 
     @PostMapping
-    public ResponseEntity<Forum> create(@RequestBody Forum payload) {
-        Forum created = forumService.create(payload);
+    public ResponseEntity<User> create(@RequestBody User user) {
+        User created = userService.create(user);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
     @PutMapping("/{id}")
-    public Forum update(@PathVariable Long id, @RequestBody Forum payload) {
-        return forumService.update(id, payload);
+    public User update(@PathVariable Long id, @RequestBody User payload) {
+        return userService.update(id, payload);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
-        forumService.delete(id);
+        userService.delete(id);
         return ResponseEntity.noContent().build();
     }
 }

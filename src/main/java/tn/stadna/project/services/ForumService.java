@@ -1,4 +1,4 @@
-package tn.stadna.project.services.userServices;
+package tn.stadna.project.services;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
