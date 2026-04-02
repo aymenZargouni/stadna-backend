@@ -22,7 +22,7 @@ public class TeamRanking {
     @Column(name = "team_id", nullable = false)
     private Long teamId;
 
-    // 🔥 JOINTEUR TEAM
+    // JOINTEUR TEAM
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(
             name = "team_id",

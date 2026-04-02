@@ -1,4 +1,5 @@
 package tn.stadna.project.services.userServices;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -22,13 +23,15 @@ public class TeamMemberService {
 
     public TeamMember getById(Long id) {
         return repo.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "TeamMember not found"));
+                .orElseThrow(() ->
+                        new ResponseStatusException(HttpStatus.NOT_FOUND, "TeamMember not found"));
     }
 
     public TeamMember create(TeamMember tm) {
 
         if (repo.findByTeamIdAndUserId(tm.getTeamId(), tm.getUserId()).isPresent()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "User already in this team");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "User already in this team");
         }
 
         return repo.save(tm);
@@ -37,8 +40,17 @@ public class TeamMemberService {
     public TeamMember update(Long id, TeamMember payload) {
         TeamMember existing = getById(id);
 
-        existing.setPosition(payload.getPosition());
-        existing.setIsActive(payload.getIsActive());
+        if (payload.getPosition() != null) {
+            existing.setPosition(payload.getPosition());
+        }
+
+        if (payload.getIsActive() != null) {
+            existing.setIsActive(payload.getIsActive());
+        }
+
+        if (payload.getPrice() != null) {
+            existing.setPrice(payload.getPrice());
+        }
 
         return repo.save(existing);
     }

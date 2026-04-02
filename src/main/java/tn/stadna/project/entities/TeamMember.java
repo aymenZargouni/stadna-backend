@@ -1,9 +1,12 @@
 package tn.stadna.project.entities;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import lombok.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
@@ -16,45 +19,52 @@ import java.time.LocalDateTime;
                 )
         }
 )
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class TeamMember {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // FK ID (for insert)
+    // ===== FK IDs =====
+    @NotNull
     @Column(name = "team_id", nullable = false)
     private Long teamId;
 
+    @NotNull
     @Column(name = "user_id", nullable = false)
     private Long userId;
 
-    //  JOINTEUR TEAM
+    // ===== JOINTEURS =====
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(
-            name = "team_id",
-            referencedColumnName = "id",
-            insertable = false,
-            updatable = false
-    )
+    @JoinColumn(name = "team_id", insertable = false, updatable = false)
+    @JsonBackReference
     private Team team;
 
-    //  JOINTEUR USER
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(
-            name = "user_id",
-            referencedColumnName = "id",
-            insertable = false,
-            updatable = false
-    )
+    @JoinColumn(name = "user_id", insertable = false, updatable = false)
     private User user;
 
-    @Size(max = 50)
-    private String position;
-
-
+    // ===== ENUM POSITION =====
+    @NotNull(message = "Position is required")
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private Boolean isActive;
+    private Position position;
+
+    // ===== PRICE =====
+    @NotNull(message = "Price is required")
+    @DecimalMin(value = "0.0", inclusive = true, message = "Price must be >= 0")
+    @Column(nullable = false)
+    private BigDecimal price;
+
+    // ===== STATUS =====
+    @Builder.Default
+    @Column(nullable = false)
+    private Boolean isActive = true;
 
     @Column(nullable = false)
     private LocalDateTime joinDate;
@@ -62,80 +72,13 @@ public class TeamMember {
     @PrePersist
     void onCreate() {
         this.joinDate = LocalDateTime.now();
-        this.isActive = true;
-    }
 
-    // =========================
-    // GETTERS & SETTERS
-    // =========================
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public Long getTeamId() {
-        return teamId;
-    }
-
-    public void setTeamId(Long teamId) {
-        this.teamId = teamId;
-    }
-
-    public Long getUserId() {
-        return userId;
-    }
-
-    public void setUserId(Long userId) {
-        this.userId = userId;
-    }
-
-    public Team getTeam() {
-        return team;
-    }
-
-    public void setTeam(Team team) {
-        this.team = team;
-        if (team != null) {
-            this.teamId = team.getId();
+        if (this.price == null) {
+            this.price = BigDecimal.valueOf(5);
         }
-    }
 
-    public User getUser() {
-        return user;
-    }
-
-    public void setUser(User user) {
-        this.user = user;
-        if (user != null) {
-            this.userId = user.getId();
+        if (this.isActive == null) {
+            this.isActive = true;
         }
-    }
-
-    public String getPosition() {
-        return position;
-    }
-
-    public void setPosition(String position) {
-        this.position = position;
-    }
-
-    public Boolean getIsActive() {
-        return isActive;
-    }
-
-    public void setIsActive(Boolean active) {
-        isActive = active;
-    }
-
-    public LocalDateTime getJoinDate() {
-        return joinDate;
-    }
-
-    public void setJoinDate(LocalDateTime joinDate) {
-        this.joinDate = joinDate;
     }
 }
