@@ -1,4 +1,4 @@
-package tn.stadna.project.services.userServices;
+package tn.stadna.project.services.eventServices;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
