@@ -5,7 +5,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.stadna.project.entities.TeamMember;
-import tn.stadna.project.services.userServices.TeamMemberService;
+import tn.stadna.project.services.TeamMemberService.TeamMemberService;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 
 import java.util.List;

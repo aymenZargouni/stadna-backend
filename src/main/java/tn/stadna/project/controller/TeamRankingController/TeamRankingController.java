@@ -3,7 +3,7 @@ package tn.stadna.project.controller.TeamRankingController;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import tn.stadna.project.entities.TeamRanking;
-import tn.stadna.project.services.userServices.TeamRankingService;
+import tn.stadna.project.services.TeamRankingService.TeamRankingService;
 
 import java.util.List;
 

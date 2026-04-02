@@ -1,5 +1,5 @@
 package tn.stadna.project.controller.TeamController;
-import tn.stadna.project.services.userServices.TeamService;
+import tn.stadna.project.services.TeamService.TeamService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import tn.stadna.project.entities.Team;
