@@ -1,12 +1,15 @@
 package tn.stadna.project.entities;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import lombok.*;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(
@@ -15,64 +18,54 @@ import java.time.LocalDateTime;
                 @UniqueConstraint(name = "uq_team_name", columnNames = {"name"})
         }
 )
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Team {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank
-    @Size(max = 100)
+    // ===== NAME =====
+    @NotBlank(message = "Team name is required")
+    @Size(max = 100, message = "Name max 100 characters")
     @Column(nullable = false, length = 100)
     private String name;
 
+    // ===== DATE =====
     @Column(name = "creation_date", nullable = false)
     private LocalDateTime creationDate;
 
-    @NotNull
+    // ===== CAPTAIN FK =====
+    @NotNull(message = "Captain is required")
     @Column(name = "captain_id", nullable = false)
     private Long captainId;
 
-
-    @JsonIgnore
+    // ===== JOINTEUR USER =====
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(
             name = "captain_id",
-            referencedColumnName = "id",
             insertable = false,
             updatable = false
     )
+    @JsonIgnore
     private User captain;
 
+    // ===== TEAM MEMBERS =====
+    @OneToMany(mappedBy = "team", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference
+    private List<TeamMember> members;
+
+    // ===== TEAM RANKINGS =====
+    @OneToMany(mappedBy = "team", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<TeamRanking> rankings;
+
+    // ===== AUTO DATE =====
     @PrePersist
     void onCreate() {
         this.creationDate = LocalDateTime.now();
-    }
-
-    // getters setters
-
-    public Long getId() { return id; }
-
-    public void setId(Long id) { this.id = id; }
-
-    public String getName() { return name; }
-
-    public void setName(String name) { this.name = name; }
-
-    public LocalDateTime getCreationDate() { return creationDate; }
-
-    public void setCreationDate(LocalDateTime creationDate) { this.creationDate = creationDate; }
-
-    public Long getCaptainId() { return captainId; }
-
-    public void setCaptainId(Long captainId) { this.captainId = captainId; }
-
-    public User getCaptain() { return captain; }
-
-    public void setCaptain(User captain) {
-        this.captain = captain;
-        if (captain != null) {
-            this.captainId = captain.getId();
-        }
     }
 }

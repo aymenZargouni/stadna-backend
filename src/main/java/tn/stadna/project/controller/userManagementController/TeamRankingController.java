@@ -5,7 +5,6 @@ import org.springframework.web.bind.annotation.*;
 import tn.stadna.project.entities.TeamRanking;
 import tn.stadna.project.services.userServices.TeamRankingService;
 
-
 import java.util.List;
 
 @RestController
@@ -35,7 +34,7 @@ public class TeamRankingController {
 
     @PutMapping("/{id}")
     public TeamRanking update(@PathVariable Long id,
-                              @Valid @RequestBody TeamRanking ranking) {
+                              @RequestBody TeamRanking ranking) {
         return service.update(id, ranking);
     }
 
@@ -47,5 +46,11 @@ public class TeamRankingController {
     @GetMapping("/season/{season}")
     public List<TeamRanking> getBySeason(@PathVariable Integer season) {
         return service.getBySeason(season);
+    }
+
+    //  classement
+    @GetMapping("/table/{season}")
+    public List<TeamRanking> getRankingTable(@PathVariable Integer season) {
+        return service.getRankingTable(season);
     }
 }

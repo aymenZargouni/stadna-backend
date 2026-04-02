@@ -40,8 +40,8 @@ public class TeamMember {
     private Long userId;
 
     // ===== JOINTEURS =====
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "team_id", insertable = false, updatable = false)
+    @ManyToOne(fetch = FetchType.LAZY )
+    @JoinColumn(name = "team_id", insertable = false, updatable = false )
     @JsonBackReference
     private Team team;
 

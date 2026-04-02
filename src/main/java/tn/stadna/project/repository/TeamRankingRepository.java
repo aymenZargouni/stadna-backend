@@ -1,4 +1,5 @@
 package tn.stadna.project.repository;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import tn.stadna.project.entities.TeamRanking;
 
@@ -9,4 +10,6 @@ public interface TeamRankingRepository extends JpaRepository<TeamRanking, Long> 
     List<TeamRanking> findBySeason(Integer season);
 
     boolean existsByTeamIdAndSeason(Long teamId, Integer season);
+
+    List<TeamRanking> findBySeasonOrderByPointsDesc(Integer season); // classement
 }

@@ -1,7 +1,8 @@
 package tn.stadna.project.services.userServices;
 
-
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 import tn.stadna.project.entities.TeamRanking;
 import tn.stadna.project.repository.TeamRankingRepository;
 
@@ -19,7 +20,8 @@ public class TeamRankingService {
     public TeamRanking create(TeamRanking ranking) {
 
         if (repo.existsByTeamIdAndSeason(ranking.getTeamId(), ranking.getSeason())) {
-            throw new RuntimeException("Ranking already exists for this team in this season");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Ranking already exists for this team in this season");
         }
 
         return repo.save(ranking);
@@ -31,16 +33,32 @@ public class TeamRankingService {
 
     public TeamRanking getById(Long id) {
         return repo.findById(id)
-                .orElseThrow(() -> new RuntimeException("Ranking not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Ranking not found"));
     }
 
     public TeamRanking update(Long id, TeamRanking data) {
         TeamRanking existing = getById(id);
 
-        existing.setPoints(data.getPoints());
-        existing.setPosition(data.getPosition());
-        existing.setSeason(data.getSeason());
-        existing.setTeamId(data.getTeamId());
+        if (data.getPoints() != null)
+            existing.setPoints(data.getPoints());
+
+        if (data.getPosition() != null)
+            existing.setPosition(data.getPosition());
+
+        if (data.getSeason() != null)
+            existing.setSeason(data.getSeason());
+
+        if (data.getTeamId() != null)
+            existing.setTeamId(data.getTeamId());
+
+        if (data.getMatchesPlayed() != null)
+            existing.setMatchesPlayed(data.getMatchesPlayed());
+
+        if (data.getWins() != null)
+            existing.setWins(data.getWins());
+
+        if (data.getGoalDifference() != null)
+            existing.setGoalDifference(data.getGoalDifference());
 
         return repo.save(existing);
     }
@@ -51,5 +69,9 @@ public class TeamRankingService {
 
     public List<TeamRanking> getBySeason(Integer season) {
         return repo.findBySeason(season);
+    }
+
+    public List<TeamRanking> getRankingTable(Integer season) {
+        return repo.findBySeasonOrderByPointsDesc(season);
     }
 }

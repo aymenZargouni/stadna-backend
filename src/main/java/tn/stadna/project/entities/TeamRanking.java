@@ -3,6 +3,7 @@ package tn.stadna.project.entities;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
+import lombok.*;
 
 @Entity
 @Table(
@@ -11,89 +12,53 @@ import jakarta.validation.constraints.NotNull;
                 @UniqueConstraint(name = "uq_team_season", columnNames = {"team_id", "season"})
         }
 )
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class TeamRanking {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // FK ID
-    @NotNull
+    // ===== FK =====
+    @NotNull(message = "Team is required")
     @Column(name = "team_id", nullable = false)
     private Long teamId;
 
-    // JOINTEUR TEAM
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(
-            name = "team_id",
-            referencedColumnName = "id",
-            insertable = false,
-            updatable = false
-    )
+    @JoinColumn(name = "team_id", insertable = false, updatable = false)
     private Team team;
 
-    @NotNull
+    // ===== BASE =====
+    @NotNull(message = "Season is required")
     @Column(nullable = false)
-    private Integer season; // مثال: 2026
+    private Integer season;
 
     @NotNull
     @Min(0)
+    @Column(nullable = false)
     private Integer points;
 
     @NotNull
     @Min(0)
+    @Column(nullable = false)
     private Integer position;
 
-    // ===== GETTERS & SETTERS =====
+    // ===== STATS =====
+    @Builder.Default
+    @Min(0)
+    @Column(nullable = false)
+    private Integer matchesPlayed = 0;
 
-    public Long getId() {
-        return id;
-    }
+    @Builder.Default
+    @Min(0)
+    @Column(nullable = false)
+    private Integer wins = 0;
 
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public Long getTeamId() {
-        return teamId;
-    }
-
-    public void setTeamId(Long teamId) {
-        this.teamId = teamId;
-    }
-
-    public Team getTeam() {
-        return team;
-    }
-
-    public void setTeam(Team team) {
-        this.team = team;
-        if (team != null) {
-            this.teamId = team.getId();
-        }
-    }
-
-    public Integer getSeason() {
-        return season;
-    }
-
-    public void setSeason(Integer season) {
-        this.season = season;
-    }
-
-    public Integer getPoints() {
-        return points;
-    }
-
-    public void setPoints(Integer points) {
-        this.points = points;
-    }
-
-    public Integer getPosition() {
-        return position;
-    }
-
-    public void setPosition(Integer position) {
-        this.position = position;
-    }
+    @Builder.Default
+    @Column(nullable = false)
+    private Integer goalDifference = 0;
 }
