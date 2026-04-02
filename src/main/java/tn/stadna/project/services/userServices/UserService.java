@@ -1,20 +1,24 @@
 package tn.stadna.project.services.userServices;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 import tn.stadna.project.entities.User;
 import tn.stadna.project.repository.UserRepository;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class UserService {
 
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public List<User> getAll() {
@@ -23,6 +27,14 @@ public class UserService {
 
     public User getById(Long id) {
         return userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+    }
+
+    public User getByUsername(String username) {
+        if (username == null || username.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "username is required");
+        }
+        return userRepository.findByUsername(username)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
     }
 
@@ -36,7 +48,52 @@ public class UserService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Email already exists");
         }
 
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
         return userRepository.save(user);
+    }
+
+    /**
+     * Update the currently authenticated user's profile.
+     * - role is NOT updatable here
+     * - username/email are optional (if null/blank -> keep existing)
+     * - password is optional (if null/blank -> keep existing)
+     */
+    public User updateMyProfile(String currentUsername, UpdateProfileRequest request) {
+        if (request == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Request body is required");
+        }
+
+        User existing = getByUsername(currentUsername);
+
+        String newUsername = (request.getUsername() != null && !request.getUsername().isBlank())
+                ? request.getUsername().trim()
+                : existing.getUsername();
+        String newEmail = (request.getEmail() != null && !request.getEmail().isBlank())
+                ? request.getEmail().trim()
+                : existing.getEmail();
+        String newPassword = (request.getPassword() != null && !request.getPassword().isBlank())
+                ? request.getPassword()
+                : null;
+
+        userRepository.findByUsername(newUsername)
+                .filter(u -> !Objects.equals(u.getId(), existing.getId()))
+                .ifPresent(u -> {
+                    throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Username already exists");
+                });
+
+        userRepository.findByEmail(newEmail)
+                .filter(u -> !Objects.equals(u.getId(), existing.getId()))
+                .ifPresent(u -> {
+                    throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Email already exists");
+                });
+
+        existing.setUsername(newUsername);
+        existing.setEmail(newEmail);
+        if (newPassword != null) {
+            existing.setPassword(passwordEncoder.encode(newPassword));
+        }
+
+        return userRepository.save(existing);
     }
 
     public User update(Long id, User payload) {
@@ -46,7 +103,7 @@ public class UserService {
 
         existing.setUsername(payload.getUsername());
         existing.setEmail(payload.getEmail());
-        existing.setPassword(payload.getPassword());
+        existing.setPassword(passwordEncoder.encode(payload.getPassword()));
         existing.setRole(payload.getRole() != null ? payload.getRole() : User.Role.USER);
 
         // Optional uniqueness checks (to return clean 400s instead of a DB exception).

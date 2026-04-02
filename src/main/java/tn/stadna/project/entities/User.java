@@ -11,16 +11,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(
-        name = "users",
-        // Enforce uniqueness in DB too (in addition to any service-side checks).
-        //
-        // Note: JPA doesn't auto-create unique indexes across all dialects unless ddl-auto runs.
-        uniqueConstraints = {
-                @jakarta.persistence.UniqueConstraint(name = "uq_users_username", columnNames = {"username"}),
-                @jakarta.persistence.UniqueConstraint(name = "uq_users_email", columnNames = {"email"})
-        }
-)
+@Table(name = "users")
 public class User {
 
     public enum Role {
