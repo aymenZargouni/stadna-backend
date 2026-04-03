@@ -29,12 +29,12 @@ public class Forum {
     @Column(nullable = false, columnDefinition = "TEXT")
     private String content;
 
-    @Column(name = "author_id", nullable = false)
+    @Column(name = "author_id", nullable = false ,insertable=false, updatable=false )
     private Long authorId;
 
     @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "author_id", referencedColumnName = "id", insertable = false, updatable = false)
+    @JoinColumn(name = "author_id", referencedColumnName = "id")
     private User author;
 
     @Column(name = "created_at", nullable = false)

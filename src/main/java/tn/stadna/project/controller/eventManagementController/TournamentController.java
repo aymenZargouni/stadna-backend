@@ -1,11 +1,11 @@
-package tn.stadna.project.controller.userManagementController;
+package tn.stadna.project.controller.eventManagementController;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.stadna.project.entities.Tournament;
-import tn.stadna.project.services.userServices.TournamentService;
+import tn.stadna.project.services.eventServices.TournamentService;
 
 import java.util.List;
 
