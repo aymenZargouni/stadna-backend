@@ -31,8 +31,13 @@ public class MatchController {
         return ResponseEntity.ok(matchService.getByTournament(tournamentId));
     }
 
+    @PostMapping
+    public ResponseEntity<Match> create(@RequestBody Match match) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(matchService.create(match));
+    }
+
     @PostMapping("/tournament/{tournamentId}")
-    public ResponseEntity<Match> create(@PathVariable Long tournamentId, @RequestBody Match match) {
+    public ResponseEntity<Match> createForTournament(@PathVariable Long tournamentId, @RequestBody Match match) {
         return ResponseEntity.status(HttpStatus.CREATED).body(matchService.create(match, tournamentId));
     }
 

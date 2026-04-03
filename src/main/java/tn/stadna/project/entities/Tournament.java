@@ -35,6 +35,10 @@ public class Tournament {
     @JsonManagedReference
     private List<Match> matches;
 
+    // Used only for API requests (not persisted). Allows creating/updating a tournament by attaching existing matches.
+    @Transient
+    private List<Long> matchIds;
+
     public enum TournamentStatus {
         UPCOMING, ONGOING, COMPLETED, CANCELLED
     }

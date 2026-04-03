@@ -29,6 +29,10 @@ public class MatchService {
         return matchRepository.findByTournamentId(tournamentId);
     }
 
+    public Match create(Match match) {
+        return matchRepository.save(match);
+    }
+
     public Match create(Match match, Long tournamentId) {
         Tournament tournament = tournamentRepository.findById(tournamentId)
                 .orElseThrow(() -> new RuntimeException("Tournament not found with id: " + tournamentId));
