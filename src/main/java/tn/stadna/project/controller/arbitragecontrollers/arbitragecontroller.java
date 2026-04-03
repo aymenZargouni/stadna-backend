@@ -4,14 +4,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.stadna.project.entities.arbitrage;
-import tn.stadna.project.services.arbitrageservices.arbitrageservice;
+import tn.stadna.project.services.arbitrageServices.arbitrageservice;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/arbitrage")
-
-
 public class arbitragecontroller {
 
     private final arbitrageservice arbitrageservice;

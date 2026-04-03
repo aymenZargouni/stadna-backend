@@ -1,4 +1,4 @@
-package tn.stadna.project.services.eventServices.userManagementController;
+package tn.stadna.project.controller.userManagementController;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

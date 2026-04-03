@@ -1,4 +1,4 @@
-package tn.stadna.project.services.eventServices.userManagementController;
+package tn.stadna.project.controller.userManagementController;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;

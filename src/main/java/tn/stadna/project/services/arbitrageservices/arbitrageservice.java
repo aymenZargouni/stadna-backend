@@ -1,4 +1,4 @@
-package tn.stadna.project.services.arbitrageservices;
+package tn.stadna.project.services.arbitrageServices;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
