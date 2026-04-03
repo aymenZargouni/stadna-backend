@@ -17,7 +17,7 @@ public class User {
     public enum Role {
         USER,
         ADMIN,
-        MODERATOR
+        STADIUM_OWNER
     }
 
     @Id
