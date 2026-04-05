@@ -4,8 +4,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.stadna.project.entities.Match;
 import tn.stadna.project.entities.Tournament;
+import tn.stadna.project.entities.User;
 import tn.stadna.project.repository.MatchRepository;
 import tn.stadna.project.repository.TournamentRepository;
+import tn.stadna.project.repository.UserRepository;
 
 import java.util.List;
 
@@ -15,6 +17,7 @@ public class MatchService {
 
     private final MatchRepository matchRepository;
     private final TournamentRepository tournamentRepository;
+    private final UserRepository userRepository;
 
     public List<Match> getAll() {
         return matchRepository.findAll();
@@ -37,6 +40,32 @@ public class MatchService {
         Tournament tournament = tournamentRepository.findById(tournamentId)
                 .orElseThrow(() -> new RuntimeException("Tournament not found with id: " + tournamentId));
         match.setTournament(tournament);
+        return matchRepository.save(match);
+    }
+
+    public Match joinMatch(Long matchId, Long userId) {
+        System.out.println("MatchService.joinMatch called with matchId: " + matchId + ", userId: " + userId);
+        
+        Match match = getById(matchId);
+        System.out.println("Found match: " + match.getId());
+        
+        // Get the user by ID from the request
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found with id: " + userId));
+        
+        System.out.println("Found user: " + user.getId() + " - " + user.getUsername());
+        
+        match.setUser(user);
+        Match savedMatch = matchRepository.save(match);
+        
+        System.out.println("Saved match with user ID: " + (savedMatch.getUser() != null ? savedMatch.getUser().getId() : "null"));
+        
+        return savedMatch;
+    }
+
+    public Match leaveMatch(Long matchId) {
+        Match match = getById(matchId);
+        match.setUser(null);
         return matchRepository.save(match);
     }
 

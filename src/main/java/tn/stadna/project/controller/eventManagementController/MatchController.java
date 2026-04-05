@@ -8,6 +8,7 @@ import tn.stadna.project.entities.Match;
 import tn.stadna.project.services.eventServices.MatchService;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/matches")
@@ -50,5 +51,25 @@ public class MatchController {
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         matchService.delete(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/{id}/join")
+    public ResponseEntity<Match> joinMatch(@PathVariable Long id, @RequestBody Map<String, Long> request) {
+        System.out.println("Received join request for match ID: " + id);
+        System.out.println("Request body: " + request);
+        
+        Long userId = request.get("userId");
+        System.out.println("Extracted userId from request: " + userId);
+        
+        Match updatedMatch = matchService.joinMatch(id, userId);
+        System.out.println("Updated match user ID: " + (updatedMatch.getUser() != null ? updatedMatch.getUser().getId() : "null"));
+        
+        return ResponseEntity.ok(updatedMatch);
+    }
+
+    @PostMapping("/{id}/leave")
+    public ResponseEntity<Match> leaveMatch(@PathVariable Long id) {
+        Match updatedMatch = matchService.leaveMatch(id);
+        return ResponseEntity.ok(updatedMatch);
     }
 }

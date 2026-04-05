@@ -23,6 +23,10 @@ public class Match {
     @JsonBackReference
     private Tournament tournament;
 
+    @ManyToOne
+    @JoinColumn(name = "user_id", nullable = true)
+    private User user;
+
     @Column(name = "home_team_id")
     private Long homeTeamId;
 
