@@ -1,6 +1,7 @@
 package tn.stadna.project.services.TeamRankingService;
 
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -21,11 +22,22 @@ public class TeamRankingService {
     public TeamRanking create(TeamRanking ranking) {
 
         if (repo.existsByTeamIdAndSeason(ranking.getTeamId(), ranking.getSeason())) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "Ranking already exists for this team in this season");
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Ranking already exists for this team in this season"
+            );
         }
 
-        return repo.save(ranking);
+        try {
+            return repo.save(ranking);
+        } catch (DataIntegrityViolationException ex) {
+
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Duplicate ranking (team + season already exists)"
+            );
+        }
     }
 
     public List<TeamRanking> getAll() {
