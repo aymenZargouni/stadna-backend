@@ -29,7 +29,10 @@ public class TeamMemberController {
     public TeamMember getById(@PathVariable Long id) {
         return service.getById(id);
     }
-
+    @GetMapping("/team/{teamId}")
+    public List<TeamMember> getByTeam(@PathVariable Long teamId) {
+        return service.getByTeamId(teamId);
+    }
     @PostMapping
     public TeamMember create(@Valid @RequestBody TeamMember tm) {
         return service.create(tm);

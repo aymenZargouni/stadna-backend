@@ -43,7 +43,9 @@ public class TeamService {
 
         return repo.save(existing);
     }
-
+    public List<Team> getTeamsByCaptain(Long captainId) {
+        return repo.findByCaptainId(captainId);
+    }
     public void delete(Long id) {
         repo.deleteById(id);
     }

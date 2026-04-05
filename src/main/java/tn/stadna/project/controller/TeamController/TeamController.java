@@ -1,8 +1,13 @@
 package tn.stadna.project.controller.TeamController;
+import org.springframework.security.core.Authentication;
+import tn.stadna.project.entities.User;
+import tn.stadna.project.repository.UserRepository;
 import tn.stadna.project.services.TeamService.TeamService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import tn.stadna.project.entities.Team;
+
+import java.security.Principal;
 import java.util.List;
 
 @RestController
@@ -10,9 +15,11 @@ import java.util.List;
 public class TeamController {
 
     private final TeamService service;
+    private final UserRepository userRepository;
 
-    public TeamController(TeamService service) {
+    public TeamController(TeamService service, UserRepository userRepository) {
         this.service = service;
+        this.userRepository = userRepository;
     }
 
     @GetMapping
@@ -28,6 +35,12 @@ public class TeamController {
     @PostMapping
     public Team create(@Valid @RequestBody Team team) {
         return service.create(team);
+    }
+
+
+    @GetMapping("/my-teams/{userId}")
+    public List<Team> getMyTeams(@PathVariable Long userId) {
+        return service.getTeamsByCaptain(userId);
     }
 
     @PutMapping("/{id}")

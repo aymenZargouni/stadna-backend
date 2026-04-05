@@ -27,7 +27,9 @@ public class TeamMemberService {
                 .orElseThrow(() ->
                         new ResponseStatusException(HttpStatus.NOT_FOUND, "TeamMember not found"));
     }
-
+    public List<TeamMember> getByTeamId(Long teamId) {
+        return repo.findAllByTeamId(teamId);
+    }
     public TeamMember create(TeamMember tm) {
 
         if (repo.findByTeamIdAndUserId(tm.getTeamId(), tm.getUserId()).isPresent()) {

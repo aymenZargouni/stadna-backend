@@ -1,5 +1,6 @@
 package tn.stadna.project.entities;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
@@ -44,13 +45,9 @@ public class Team {
     private Long captainId;
 
     // ===== JOINTEUR USER =====
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(
-            name = "captain_id",
-            insertable = false,
-            updatable = false
-    )
-    @JsonIgnore
+    @JsonIgnoreProperties({"password"})
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "captain_id", insertable = false, updatable = false)
     private User captain;
 
     // ===== TEAM MEMBERS =====
