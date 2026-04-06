@@ -41,6 +41,6 @@ public class Product {
         updatedAt = LocalDateTime.now();
     }
 
-    @OneToMany
+    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL)
     private List<OrderItem> orderItems;
 }
