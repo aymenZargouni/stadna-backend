@@ -31,9 +31,30 @@ public class Tournament {
     @Column(nullable = false)
     private TournamentStatus status;
 
+    // Smart Tournament Generator fields
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private TournamentType type = TournamentType.KNOCKOUT;
+
+    @Column(name = "number_of_teams")
+    private Integer numberOfTeams;
+
+    @Column(name = "current_round")
+    private Integer currentRound = 0;
+
+    @Column(name = "generated")
+    private Boolean generated = false;
+
+    @Column(name = "winning_team_id")
+    private Long winningTeamId;
+
     @OneToMany(mappedBy = "tournament", cascade = CascadeType.ALL, orphanRemoval = true)
-    @JsonManagedReference
+    @JsonManagedReference(value = "tournament-matches")
     private List<Match> matches;
+
+    @OneToMany(mappedBy = "tournament", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference(value = "tournament-infos")
+    private List<TournamentMatchInfo> tournamentMatchInfos;
 
     // Used only for API requests (not persisted). Allows creating/updating a tournament by attaching existing matches.
     @Transient
@@ -41,5 +62,9 @@ public class Tournament {
 
     public enum TournamentStatus {
         UPCOMING, ONGOING, COMPLETED, CANCELLED
+    }
+
+    public enum TournamentType {
+        KNOCKOUT, LEAGUE
     }
 }

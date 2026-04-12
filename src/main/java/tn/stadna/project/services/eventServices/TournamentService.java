@@ -7,6 +7,7 @@ import tn.stadna.project.entities.Tournament;
 import tn.stadna.project.repository.MatchRepository;
 import tn.stadna.project.repository.TournamentRepository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -18,6 +19,27 @@ public class TournamentService {
 
     public List<Tournament> getAll() {
         return tournamentRepository.findAll();
+    }
+
+    // Search tournaments by name
+    public List<Tournament> searchByName(String searchTerm) {
+        return tournamentRepository.searchByName(searchTerm);
+    }
+
+    // Filter by status
+    public List<Tournament> filterByStatus(Tournament.TournamentStatus status) {
+        return tournamentRepository.findByStatus(status);
+    }
+
+    // Filter by date range
+    public List<Tournament> filterByDateRange(LocalDate startDate, LocalDate endDate) {
+        return tournamentRepository.findByDateRange(startDate, endDate);
+    }
+
+    // Combined filter with all parameters
+    public List<Tournament> findWithFilters(String searchTerm, Tournament.TournamentStatus status,
+                                               LocalDate startDate, LocalDate endDate) {
+        return tournamentRepository.findWithFilters(searchTerm, status, startDate, endDate);
     }
 
     public Tournament getById(Long id) {
