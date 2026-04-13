@@ -3,9 +3,7 @@ package tn.stadna.project.services.storeServices;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import tn.stadna.project.entities.store.Order;
-import tn.stadna.project.entities.store.Product;
 import tn.stadna.project.repository.store.OrderRepo;
-import tn.stadna.project.repository.store.ProductRepo;
 
 import java.util.List;
 @Service
@@ -30,12 +28,22 @@ public class IOrderServiceImp implements IOrderService{
 
     @Override
     public List<Order> getAllOrders() {
-        return orderRepository.findAll();
+        return orderRepository.findAllWithItems();
     }
 
     @Override
     public Order getOrderById(Long id) {
-        return orderRepository.findById(id).orElse(null);
+        return orderRepository.findByIdWithItems(id).orElse(null);
+    }
+
+    @Override
+    public Order updateOrderStatus(Long id, Order.Status newStatus) {
+        Order o = orderRepository.findByIdWithItems(id).orElse(null);
+        if (o == null) {
+            return null;
+        }
+        o.setStatus(newStatus);
+        return orderRepository.save(o);
     }
 
 }

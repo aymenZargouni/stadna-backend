@@ -48,7 +48,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             var claims = jwtService.parseClaims(token);
             String username = claims.getSubject();
             String role = claims.get("role", String.class);
-            if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+            // Replace anonymous/previous auth when a valid Bearer token is present
+            if (username != null) {
                 var authority = new SimpleGrantedAuthority("ROLE_" + (role != null ? role : "USER"));
                 var auth = new UsernamePasswordAuthenticationToken(
                         username,

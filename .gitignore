@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Local secrets (Konnect, etc.) — never commit ###
+**/application-local.properties
+application-local.properties.*

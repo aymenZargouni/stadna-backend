@@ -9,5 +9,9 @@ public interface IProductService {
     Product updateProduct(Product p);
     void deleteProduct(Long id);
     List<Product> getAllProducts();
+
+    /** Products visible on the public store (admin available=true; includes out of stock) */
+    List<Product> getCatalogProducts();
+
     Product getProductById(Long id);
 }
