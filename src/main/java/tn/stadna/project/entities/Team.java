@@ -38,6 +38,22 @@ public class Team {
     // ===== DATE =====
     @Column(name = "creation_date", nullable = false)
     private LocalDateTime creationDate;
+    @Builder.Default
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private TeamStatus status = TeamStatus.ACTIVE;
+
+    @Column(name = "match_id")
+    private Long matchId;
+
+    @Builder.Default
+    @Column(name = "max_members", nullable = false)
+    private Integer maxMembers = 7;
+
+    // L'enum (à mettre à la fin de la classe Team ou dans un fichier séparé)
+    public enum TeamStatus {
+        ACTIVE, IN_MATCH, CLOSED
+    }
 
     // ===== CAPTAIN FK =====
     @NotNull(message = "Captain is required")
@@ -58,6 +74,10 @@ public class Team {
     // ===== TEAM RANKINGS =====
     @OneToMany(mappedBy = "team", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<TeamRanking> rankings;
+
+
+
+
 
     // ===== AUTO DATE =====
     @PrePersist
