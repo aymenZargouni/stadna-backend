@@ -15,6 +15,9 @@ public interface MatchRepository extends JpaRepository<Match, Long> {
     // Filter by status
     List<Match> findByStatus(Match.MatchStatus status);
 
+    // Filter by match type
+    List<Match> findByMatchType(Match.MatchType matchType);
+
     // Filter by date range
     @Query("SELECT m FROM Match m WHERE m.matchDate BETWEEN :startDate AND :endDate")
     List<Match> findByDateRange(@Param("startDate") LocalDateTime startDate, @Param("endDate") LocalDateTime endDate);
@@ -34,14 +37,14 @@ public interface MatchRepository extends JpaRepository<Match, Long> {
 
     // Filter by spots availability (at least one team has spots)
     @Query("SELECT m FROM Match m WHERE " +
-           "(COALESCE(m.maxPlayersPerTeam, 11) - COALESCE(m.homeTeamParticipants, 0)) > 0 OR " +
-           "(COALESCE(m.maxPlayersPerTeam, 11) - COALESCE(m.awayTeamParticipants, 0)) > 0")
+           "(COALESCE(m.maxPlayersPerTeam, 6) - COALESCE(m.homeTeamParticipants, 0)) > 0 OR " +
+           "(COALESCE(m.maxPlayersPerTeam, 6) - COALESCE(m.awayTeamParticipants, 0)) > 0")
     List<Match> findMatchesWithAvailableSpots();
 
     // Filter by full matches (both teams are full)
     @Query("SELECT m FROM Match m WHERE " +
-           "(COALESCE(m.maxPlayersPerTeam, 11) - COALESCE(m.homeTeamParticipants, 0)) <= 0 AND " +
-           "(COALESCE(m.maxPlayersPerTeam, 11) - COALESCE(m.awayTeamParticipants, 0)) <= 0")
+           "(COALESCE(m.maxPlayersPerTeam, 6) - COALESCE(m.homeTeamParticipants, 0)) <= 0 AND " +
+           "(COALESCE(m.maxPlayersPerTeam, 6) - COALESCE(m.awayTeamParticipants, 0)) <= 0")
     List<Match> findMatchesFull();
 
     // Filter by tournament and status

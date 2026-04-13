@@ -5,10 +5,12 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.stadna.project.entities.Match;
 import tn.stadna.project.entities.MatchParticipant;
+import tn.stadna.project.entities.Team;
 import tn.stadna.project.entities.Tournament;
 import tn.stadna.project.entities.User;
 import tn.stadna.project.repository.MatchParticipantRepository;
 import tn.stadna.project.repository.MatchRepository;
+import tn.stadna.project.repository.TeamRepository;
 import tn.stadna.project.repository.TournamentRepository;
 import tn.stadna.project.repository.UserRepository;
 
@@ -25,6 +27,7 @@ public class MatchService {
     private final TournamentRepository tournamentRepository;
     private final UserRepository userRepository;
     private final MatchParticipantRepository matchParticipantRepository;
+    private final TeamRepository teamRepository;
 
     public List<Match> getAll() {
         return matchRepository.findAll();
@@ -57,6 +60,156 @@ public class MatchService {
     // Search by team name and status
     public List<Match> searchByTeamNameAndStatus(String teamName, Match.MatchStatus status) {
         return matchRepository.searchByTeamNameAndStatus(teamName, status);
+    }
+
+    // Filter matches by type
+    public List<Match> getByMatchType(Match.MatchType matchType) {
+        return matchRepository.findByMatchType(matchType);
+    }
+
+    // Get casual matches
+    public List<Match> getCasualMatches() {
+        return getByMatchType(Match.MatchType.CASUAL);
+    }
+
+    // Create casual match
+    @Transactional
+    public Match createCasualMatch(Match match, Long creatorUserId, String teamName) {
+        System.out.println("Creating casual match with teamName: " + teamName);
+        
+        if (match.getMatchType() != Match.MatchType.CASUAL) {
+            throw new RuntimeException("Match type must be CASUAL");
+        }
+
+        User user = userRepository.findById(creatorUserId)
+                .orElseThrow(() -> new RuntimeException("User not found with id: " + creatorUserId));
+
+        // Create team with the provided name
+        Team newTeam = new Team();
+        newTeam.setName(teamName);
+        newTeam.setCaptainId(creatorUserId);
+        teamRepository.save(newTeam);
+        System.out.println("Team created with ID: " + newTeam.getId() + " and name: " + teamName);
+
+        // Assign team to home team
+        match.setHomeTeamId(newTeam.getId());
+        
+        match.setStatus(Match.MatchStatus.SCHEDULED);
+        match.setMaxPlayersPerTeam(6);
+        match.setHomeTeamParticipants(0);
+        match.setAwayTeamParticipants(0);
+        
+        Match savedMatch = matchRepository.save(match);
+        System.out.println("Match created with ID: " + savedMatch.getId());
+
+        // Automatically join the creator to the home team
+        MatchParticipant participant = new MatchParticipant();
+        participant.setMatch(savedMatch);
+        participant.setUser(user);
+        participant.setTeamId(newTeam.getId());
+        matchParticipantRepository.save(participant);
+
+        // Increment home team participants
+        savedMatch.incrementHomeTeamParticipants();
+        savedMatch = matchRepository.save(savedMatch);
+        System.out.println("Creator automatically joined home team. Home team participants: " + savedMatch.getHomeTeamParticipants());
+
+        return savedMatch;
+    }
+
+    // Join casual match (user chooses home or away side)
+    @Transactional
+    public Match joinCasualMatch(Long matchId, Long userId, String side, String matchCode, String teamName) {
+        Match match = getById(matchId);
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found with id: " + userId));
+
+        // Validate it's a casual match
+        if (match.getMatchType() != Match.MatchType.CASUAL) {
+            throw new RuntimeException("This is not a casual match");
+        }
+
+        // Check if match is scheduled
+        if (match.getStatus() != Match.MatchStatus.SCHEDULED) {
+            throw new RuntimeException("Cannot join match that is not scheduled");
+        }
+
+        // Check if user has already joined
+        if (matchParticipantRepository.existsByMatchIdAndUserId(matchId, userId)) {
+            throw new RuntimeException("User has already joined this match");
+        }
+
+        // Validate match code for private matches
+        if (match.getIsPrivate()) {
+            if (matchCode == null || !matchCode.equals(match.getMatchCode())) {
+                throw new RuntimeException("Invalid match code. This is a private match.");
+            }
+        }
+
+        // Validate side
+        if (!"home".equalsIgnoreCase(side) && !"away".equalsIgnoreCase(side)) {
+            throw new RuntimeException("Invalid side. Must be 'home' or 'away'");
+        }
+
+        boolean joiningHome = "home".equalsIgnoreCase(side);
+
+        // Prevent team creation if the side already has a named team (not temporary ID)
+        Long existingTeamId = joiningHome ? match.getHomeTeamId() : match.getAwayTeamId();
+        if (teamName != null && !teamName.trim().isEmpty()) {
+            if (existingTeamId != null && existingTeamId > 2) {
+                throw new RuntimeException("Cannot create a team for this side. A team already exists.");
+            }
+        }
+
+        // Create team if teamName is provided and no team exists yet
+        Long teamId;
+        if (teamName != null && !teamName.trim().isEmpty() && existingTeamId == null) {
+            System.out.println("Creating new team with name: " + teamName);
+            Team newTeam = new Team();
+            newTeam.setName(teamName);
+            newTeam.setCaptainId(userId);
+            teamRepository.save(newTeam);
+            teamId = newTeam.getId();
+            System.out.println("Team created with ID: " + teamId);
+            
+            // Assign team to match
+            if (joiningHome) {
+                match.setHomeTeamId(teamId);
+                System.out.println("Assigned team ID " + teamId + " to home team");
+            } else {
+                match.setAwayTeamId(teamId);
+                System.out.println("Assigned team ID " + teamId + " to away team");
+            }
+        } else {
+            // Use existing team or temporary ID
+            teamId = existingTeamId;
+            if (teamId == null) {
+                teamId = joiningHome ? 1L : 2L; // Use temporary IDs if no team exists
+            }
+            System.out.println("Using existing team ID or temporary ID: " + teamId);
+        }
+
+        // Check spots availability
+        if (joiningHome) {
+            if (match.isHomeTeamFull()) {
+                throw new RuntimeException("Home team is full. No spots available.");
+            }
+            match.incrementHomeTeamParticipants();
+        } else {
+            if (match.isAwayTeamFull()) {
+                throw new RuntimeException("Away team is full. No spots available.");
+            }
+            match.incrementAwayTeamParticipants();
+        }
+
+        // Create participant record
+        MatchParticipant participant = new MatchParticipant();
+        participant.setMatch(match);
+        participant.setUser(user);
+        participant.setTeamId(teamId);
+        matchParticipantRepository.save(participant);
+
+        return matchRepository.save(match);
     }
 
     // Filter matches with available spots
@@ -158,12 +311,30 @@ public class MatchService {
         System.out.println("User joined teamId: " + teamId);
         
         // Decrement participant count for that team
-        if (teamId.equals(match.getHomeTeamId())) {
-            System.out.println("Decrementing home team participants");
-            match.decrementHomeTeamParticipants();
-        } else if (teamId.equals(match.getAwayTeamId())) {
-            System.out.println("Decrementing away team participants");
-            match.decrementAwayTeamParticipants();
+        // For casual matches, we use 1L for home, 2L for away as temporary IDs
+        if (match.getMatchType() == Match.MatchType.CASUAL) {
+            if (teamId.equals(1L)) {
+                System.out.println("Decrementing home team participants (casual)");
+                match.decrementHomeTeamParticipants();
+            } else if (teamId.equals(2L)) {
+                System.out.println("Decrementing away team participants (casual)");
+                match.decrementAwayTeamParticipants();
+            } else if (teamId.equals(match.getHomeTeamId())) {
+                System.out.println("Decrementing home team participants (casual with actual team)");
+                match.decrementHomeTeamParticipants();
+            } else if (teamId.equals(match.getAwayTeamId())) {
+                System.out.println("Decrementing away team participants (casual with actual team)");
+                match.decrementAwayTeamParticipants();
+            }
+        } else {
+            // For tournament matches
+            if (teamId.equals(match.getHomeTeamId())) {
+                System.out.println("Decrementing home team participants (tournament)");
+                match.decrementHomeTeamParticipants();
+            } else if (teamId.equals(match.getAwayTeamId())) {
+                System.out.println("Decrementing away team participants (tournament)");
+                match.decrementAwayTeamParticipants();
+            }
         }
         
         // Delete the participant record

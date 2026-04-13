@@ -74,7 +74,7 @@ public class TournamentGeneratorService {
                 match.setTournament(tournament);
                 match.setMatchDate(startDate.plusDays((rounds - round) * 3L).atStartOfDay()); // 3 days between rounds
                 match.setStatus(Match.MatchStatus.SCHEDULED);
-                match.setMaxPlayersPerTeam(11);
+                match.setMaxPlayersPerTeam(6);
                 match.setHomeTeamParticipants(0);
                 match.setAwayTeamParticipants(0);
 
@@ -140,7 +140,7 @@ public class TournamentGeneratorService {
                 match.setAwayTeamId(teamIds.get(j));
                 match.setMatchDate(startDate.plusDays(matchNumber - 1).atStartOfDay());
                 match.setStatus(Match.MatchStatus.SCHEDULED);
-                match.setMaxPlayersPerTeam(11);
+                match.setMaxPlayersPerTeam(6);
                 match.setHomeTeamParticipants(0);
                 match.setAwayTeamParticipants(0);
                 match = matchRepository.save(match);

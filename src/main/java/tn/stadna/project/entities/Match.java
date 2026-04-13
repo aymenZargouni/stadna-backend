@@ -50,7 +50,7 @@ public class Match {
     private TournamentMatchInfo tournamentInfo;
 
     @Column(name = "max_players_per_team")
-    private Integer maxPlayersPerTeam = 11; // Default to 11 for football
+    private Integer maxPlayersPerTeam = 6; // Default to 6 per team
 
     @Column(name = "home_team_participants")
     private Integer homeTeamParticipants = 0;
@@ -60,6 +60,40 @@ public class Match {
 
     public enum MatchStatus {
         SCHEDULED, PLAYED, CANCELLED
+    }
+
+    public enum MatchType {
+        TOURNAMENT,  // Official tournament matches
+        CASUAL       // Friend pickup matches
+    }
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "match_type", nullable = false)
+    private MatchType matchType = MatchType.TOURNAMENT;
+
+    // For casual matches - who created it
+    @Column(name = "creator_user_id")
+    private Long creatorUserId;
+
+    // For casual matches - skill level preference
+    @Enumerated(EnumType.STRING)
+    @Column(name = "skill_level")
+    private SkillLevel skillLevel;
+
+    // For casual matches - privacy
+    @Column(name = "is_private")
+    private Boolean isPrivate = false;
+
+    // For casual matches - private match code
+    @Column(name = "match_code", length = 20)
+    private String matchCode;
+
+    // For casual matches - description/notes
+    @Column(name = "description", length = 500)
+    private String description;
+
+    public enum SkillLevel {
+        BEGINNER, INTERMEDIATE, ADVANCED, ANY
     }
 
     // Helper methods for spot management

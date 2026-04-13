@@ -83,6 +83,58 @@ public class MatchController {
         return ResponseEntity.ok(matchService.getByTournament(tournamentId));
     }
 
+    // Get casual matches
+    @GetMapping("/casual")
+    public ResponseEntity<List<Match>> getCasualMatches() {
+        return ResponseEntity.ok(matchService.getCasualMatches());
+    }
+
+    // Create casual match
+    @PostMapping("/casual")
+    public ResponseEntity<Match> createCasualMatch(@RequestBody Map<String, Object> request) {
+        try {
+            Match match = new Match();
+            match.setMatchDate(LocalDateTime.parse((String) request.get("matchDate")));
+            match.setMatchType(Match.MatchType.CASUAL);
+            match.setCreatorUserId(((Number) request.get("creatorUserId")).longValue());
+            
+            if (request.containsKey("skillLevel")) {
+                match.setSkillLevel(Match.SkillLevel.valueOf((String) request.get("skillLevel")));
+            }
+            
+            if (request.containsKey("isPrivate")) {
+                match.setIsPrivate((Boolean) request.get("isPrivate"));
+                if (match.getIsPrivate()) {
+                    match.setMatchCode((String) request.get("matchCode"));
+                }
+            }
+            
+            if (request.containsKey("description")) {
+                match.setDescription((String) request.get("description"));
+            }
+
+            String teamName = (String) request.get("teamName");
+            Long creatorUserId = ((Number) request.get("creatorUserId")).longValue();
+            
+            Match createdMatch = matchService.createCasualMatch(match, creatorUserId, teamName);
+            return ResponseEntity.ok(createdMatch);
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().build();
+        }
+    }
+
+    // Join casual match
+    @PostMapping("/{id}/join-casual")
+    public ResponseEntity<Match> joinCasualMatch(@PathVariable Long id, @RequestBody Map<String, Object> request) {
+        Long userId = ((Number) request.get("userId")).longValue();
+        String side = (String) request.get("side");
+        String matchCode = (String) request.get("matchCode");
+        String teamName = (String) request.get("teamName");
+        
+        Match updatedMatch = matchService.joinCasualMatch(id, userId, side, matchCode, teamName);
+        return ResponseEntity.ok(updatedMatch);
+    }
+
     @PostMapping
     public ResponseEntity<Match> create(@RequestBody Match match) {
         return ResponseEntity.status(HttpStatus.CREATED).body(matchService.create(match));
