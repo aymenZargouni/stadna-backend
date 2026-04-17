@@ -14,6 +14,18 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Builder
 public class Match {
+    
+    @Transient
+    private boolean recommendedByAi;
+
+    @Transient
+    private double aiScore;
+
+    @Transient
+    private Double occurrenceProbability;
+
+    @Transient
+    private String safetyWarning;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

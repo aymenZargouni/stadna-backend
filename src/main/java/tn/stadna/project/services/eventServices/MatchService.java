@@ -13,6 +13,7 @@ import tn.stadna.project.repository.MatchRepository;
 import tn.stadna.project.repository.TeamRepository;
 import tn.stadna.project.repository.TournamentRepository;
 import tn.stadna.project.repository.UserRepository;
+import tn.stadna.project.services.MatchProbabilityClient;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -28,6 +29,8 @@ public class MatchService {
     private final UserRepository userRepository;
     private final MatchParticipantRepository matchParticipantRepository;
     private final TeamRepository teamRepository;
+    private final tn.stadna.project.repository.MatchLocationRepository matchLocationRepository;
+    private final MatchProbabilityClient probabilityClient;
 
     public List<Match> getAll() {
         return matchRepository.findAll();
@@ -69,12 +72,23 @@ public class MatchService {
 
     // Get casual matches
     public List<Match> getCasualMatches() {
-        return getByMatchType(Match.MatchType.CASUAL);
+        List<Match> casualMatches = getByMatchType(Match.MatchType.CASUAL);
+        // Process ML Weather & Traffic Probabilities
+        for (Match match : casualMatches) {
+            if (match.getStatus() == Match.MatchStatus.SCHEDULED) {
+                MatchProbabilityClient.MLProbabilityResponse response = probabilityClient.getProbability(match);
+                System.out.println("--- ML DEBUG --- Match ID: " + match.getId());
+                System.out.println("Flask Returned Probability: " + response.getProbability());
+                System.out.println("Flask Returned Verdict: " + response.getVerdict());
+                match.setOccurrenceProbability(response.getProbability());
+                match.setSafetyWarning(response.getVerdict());
+            }
+        }
+        return casualMatches;
     }
 
-    // Create casual match
     @Transactional
-    public Match createCasualMatch(Match match, Long creatorUserId, String teamName) {
+    public Match createCasualMatch(Match match, Long creatorUserId, String teamName, String address, Double lat, Double lon, Integer maxDist) {
         System.out.println("Creating casual match with teamName: " + teamName);
         
         if (match.getMatchType() != Match.MatchType.CASUAL) {
@@ -89,18 +103,24 @@ public class MatchService {
         newTeam.setName(teamName);
         newTeam.setCaptainId(creatorUserId);
         teamRepository.save(newTeam);
-        System.out.println("Team created with ID: " + newTeam.getId() + " and name: " + teamName);
 
         // Assign team to home team
         match.setHomeTeamId(newTeam.getId());
-        
         match.setStatus(Match.MatchStatus.SCHEDULED);
         match.setMaxPlayersPerTeam(6);
         match.setHomeTeamParticipants(0);
         match.setAwayTeamParticipants(0);
         
         Match savedMatch = matchRepository.save(match);
-        System.out.println("Match created with ID: " + savedMatch.getId());
+
+        // Save Location
+        tn.stadna.project.entities.MatchLocation location = new tn.stadna.project.entities.MatchLocation();
+        location.setMatch(savedMatch);
+        location.setAddress(address);
+        if (lat != null) location.setLatitude(java.math.BigDecimal.valueOf(lat));
+        if (lon != null) location.setLongitude(java.math.BigDecimal.valueOf(lon));
+        location.setMaxDistanceKm(maxDist != null ? maxDist : 50);
+        matchLocationRepository.save(location);
 
         // Automatically join the creator to the home team
         MatchParticipant participant = new MatchParticipant();
@@ -109,12 +129,8 @@ public class MatchService {
         participant.setTeamId(newTeam.getId());
         matchParticipantRepository.save(participant);
 
-        // Increment home team participants
         savedMatch.incrementHomeTeamParticipants();
-        savedMatch = matchRepository.save(savedMatch);
-        System.out.println("Creator automatically joined home team. Home team participants: " + savedMatch.getHomeTeamParticipants());
-
-        return savedMatch;
+        return matchRepository.save(savedMatch);
     }
 
     // Join casual match (user chooses home or away side)

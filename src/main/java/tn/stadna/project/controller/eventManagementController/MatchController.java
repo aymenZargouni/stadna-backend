@@ -114,11 +114,16 @@ public class MatchController {
             }
 
             String teamName = (String) request.get("teamName");
+            String address = (String) request.get("address");
+            Double latitude = request.get("latitude") != null ? ((Number) request.get("latitude")).doubleValue() : null;
+            Double longitude = request.get("longitude") != null ? ((Number) request.get("longitude")).doubleValue() : null;
+            Integer maxDistanceKm = request.get("maxDistanceKm") != null ? ((Number) request.get("maxDistanceKm")).intValue() : 50;
             Long creatorUserId = ((Number) request.get("creatorUserId")).longValue();
             
-            Match createdMatch = matchService.createCasualMatch(match, creatorUserId, teamName);
+            Match createdMatch = matchService.createCasualMatch(match, creatorUserId, teamName, address, latitude, longitude, maxDistanceKm);
             return ResponseEntity.ok(createdMatch);
         } catch (Exception e) {
+            e.printStackTrace();
             return ResponseEntity.badRequest().build();
         }
     }

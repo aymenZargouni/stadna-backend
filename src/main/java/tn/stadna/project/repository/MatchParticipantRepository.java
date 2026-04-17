@@ -27,6 +27,10 @@ public interface MatchParticipantRepository extends JpaRepository<MatchParticipa
     @Query("SELECT COUNT(mp) FROM MatchParticipant mp WHERE mp.match.id = :matchId AND mp.teamId = :teamId")
     long countByMatchIdAndTeamId(Long matchId, Long teamId);
 
+    // SOCIAL SIGNAL: Count participants who share a specific skill level
+    @Query("SELECT COUNT(mp) FROM MatchParticipant mp JOIN UserProfile up ON mp.user.id = up.userId WHERE mp.match.id = :matchId AND up.skillLevel = :skillLevel")
+    long countByMatchIdAndUserSkillLevel(Long matchId, tn.stadna.project.entities.Match.SkillLevel skillLevel);
+
     // Delete a participant (when user leaves)
     void deleteByMatchIdAndUserId(Long matchId, Long userId);
 }
