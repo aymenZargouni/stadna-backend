@@ -21,15 +21,13 @@ def predict():
     
     try:
         data = request.json
-        # Expected features: ['Rainfall', 'WindGustSpeed', 'MaxTemp', 'Humidity3pm', 'Vehicles', 'Accidents']
+        # Expected features: ['Rainfall', 'WindGustSpeed', 'MaxTemp', 'Humidity3pm']
         # Provide defaults just in case
         features = {
             'Rainfall': float(data.get('Rainfall', 0.0)),
             'WindGustSpeed': float(data.get('WindGustSpeed', 15.0)),
             'MaxTemp': float(data.get('MaxTemp', 25.0)),
-            'Humidity3pm': float(data.get('Humidity3pm', 50.0)),
-            'Vehicles': float(data.get('Vehicles', 100.0)),
-            'Accidents': float(data.get('Accidents', 0.0))
+            'Humidity3pm': float(data.get('Humidity3pm', 50.0))
         }
         
         # Convert to DataFrame to match training column names and ordering

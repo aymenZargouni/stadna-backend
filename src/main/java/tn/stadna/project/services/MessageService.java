@@ -8,10 +8,13 @@ import tn.stadna.project.entities.Message.MessageType;
 import tn.stadna.project.entities.User;
 import tn.stadna.project.entities.Team;
 import tn.stadna.project.entities.Match;
+import tn.stadna.project.entities.NotificationType;
 import tn.stadna.project.repository.MessageRepository;
 import tn.stadna.project.repository.UserRepository;
 import tn.stadna.project.repository.TeamRepository;
 import tn.stadna.project.repository.MatchRepository;
+import tn.stadna.project.repository.TeamMemberRepository;
+import tn.stadna.project.repository.MatchParticipantRepository;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -24,6 +27,9 @@ public class MessageService {
     private final UserRepository userRepository;
     private final TeamRepository teamRepository;
     private final MatchRepository matchRepository;
+    private final TeamMemberRepository teamMemberRepository;
+    private final MatchParticipantRepository matchParticipantRepository;
+    private final NotificationService notificationService;
     
     // Send text message to team
     @Transactional
@@ -40,7 +46,21 @@ public class MessageService {
         message.setMessageType(MessageType.TEXT);
         message.setContent(content);
         
-        return messageRepository.save(message);
+        Message saved = messageRepository.save(message);
+
+        // Notify team members
+        teamMemberRepository.findByTeamId(teamId).forEach(member -> {
+            if (!member.getUser().getId().equals(senderId)) {
+                notificationService.createNotification(
+                    member.getUser().getId(),
+                    "New message in team " + team.getName() + ": " + content,
+                    NotificationType.CHAT_MESSAGE,
+                    teamId
+                );
+            }
+        });
+
+        return saved;
     }
     
     // Send audio message to team
@@ -58,7 +78,21 @@ public class MessageService {
         message.setMessageType(MessageType.AUDIO);
         message.setAudioUrl(audioUrl);
         
-        return messageRepository.save(message);
+        Message saved = messageRepository.save(message);
+
+        // Notify team members
+        teamMemberRepository.findByTeamId(teamId).forEach(member -> {
+            if (!member.getUser().getId().equals(senderId)) {
+                notificationService.createNotification(
+                    member.getUser().getId(),
+                    "New audio message in team " + team.getName(),
+                    NotificationType.CHAT_MESSAGE,
+                    teamId
+                );
+            }
+        });
+
+        return saved;
     }
     
     // Send text message to match
@@ -76,7 +110,21 @@ public class MessageService {
         message.setMessageType(MessageType.TEXT);
         message.setContent(content);
         
-        return messageRepository.save(message);
+        Message saved = messageRepository.save(message);
+
+        // Notify match participants
+        matchParticipantRepository.findByMatchId(matchId).forEach(participant -> {
+            if (!participant.getUser().getId().equals(senderId)) {
+                notificationService.createNotification(
+                    participant.getUser().getId(),
+                    "New message in match chat: " + content,
+                    NotificationType.CHAT_MESSAGE,
+                    matchId
+                );
+            }
+        });
+
+        return saved;
     }
     
     // Send audio message to match
@@ -94,7 +142,21 @@ public class MessageService {
         message.setMessageType(MessageType.AUDIO);
         message.setAudioUrl(audioUrl);
         
-        return messageRepository.save(message);
+        Message saved = messageRepository.save(message);
+
+        // Notify match participants
+        matchParticipantRepository.findByMatchId(matchId).forEach(participant -> {
+            if (!participant.getUser().getId().equals(senderId)) {
+                notificationService.createNotification(
+                    participant.getUser().getId(),
+                    "New audio message in match chat",
+                    NotificationType.CHAT_MESSAGE,
+                    matchId
+                );
+            }
+        });
+
+        return saved;
     }
     
     // Send system message to team

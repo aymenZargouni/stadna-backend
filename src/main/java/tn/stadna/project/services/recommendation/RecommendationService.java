@@ -70,6 +70,13 @@ public class RecommendationService {
                     System.out.printf("[AI INFERENCE] Match ID: %d | Predict Probability: %.2f | Recommended: %b%n", 
                         m.getId(), score, m.isRecommendedByAi());
                         
+                    // Explicitly inject Geometry for the Interactive Angular Maps!
+                    MatchLocation geom = locationRepository.findByMatchId(m.getId()).orElse(null);
+                    if (geom != null && geom.getLatitude() != null && geom.getLongitude() != null) {
+                        m.setLatitude(geom.getLatitude().doubleValue());
+                        m.setLongitude(geom.getLongitude().doubleValue());
+                    }
+
                     // Add the weather and traffic probabilities for the casual screen
                     MatchProbabilityClient.MLProbabilityResponse response = probabilityClient.getProbability(m);
                     m.setOccurrenceProbability(response.getProbability());

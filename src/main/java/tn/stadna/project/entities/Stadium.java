@@ -21,6 +21,12 @@ public class Stadium {
     @Column(nullable = false, length = 200)
     private String location;
 
+    @Column(name = "latitude")
+    private Double latitude;
+
+    @Column(name = "longitude")
+    private Double longitude;
+
     @NotNull(message = "Capacity is required")
     @Positive(message = "Capacity must be positive")
     @Column(nullable = false)
@@ -87,6 +93,22 @@ public class Stadium {
 
     public void setLocation(String location) {
         this.location = location;
+    }
+
+    public Double getLatitude() {
+        return latitude;
+    }
+
+    public void setLatitude(Double latitude) {
+        this.latitude = latitude;
+    }
+
+    public Double getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(Double longitude) {
+        this.longitude = longitude;
     }
 
     public Integer getCapacity() {

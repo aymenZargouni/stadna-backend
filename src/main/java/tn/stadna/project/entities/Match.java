@@ -25,6 +25,14 @@ public class Match {
     private Double occurrenceProbability;
 
     @Transient
+    @com.fasterxml.jackson.annotation.JsonProperty("latitude")
+    private Double latitude;
+
+    @Transient
+    @com.fasterxml.jackson.annotation.JsonProperty("longitude")
+    private Double longitude;
+
+    @Transient
     private String safetyWarning;
 
     @Id

@@ -18,18 +18,31 @@ import java.util.logging.Logger;
 public class ChatWebSocketHandler extends TextWebSocketHandler {
 
     private final MessageService messageService;
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final ObjectMapper objectMapper = new ObjectMapper().registerModule(new com.fasterxml.jackson.datatype.jsr310.JavaTimeModule());
     private static final Logger logger = Logger.getLogger(ChatWebSocketHandler.class.getName());
     
     // Store sessions by teamId and matchId for broadcasting
     private final Map<Long, Map<String, WebSocketSession>> teamSessions = new ConcurrentHashMap<>();
     private final Map<Long, Map<String, WebSocketSession>> matchSessions = new ConcurrentHashMap<>();
+    private final Map<Long, Map<String, WebSocketSession>> userSessions = new ConcurrentHashMap<>(); // userId -> (sessionId -> session)
     private final Map<String, WebSocketSession> allSessions = new ConcurrentHashMap<>();
 
     @Override
     public void afterConnectionEstablished(WebSocketSession session) throws Exception {
         logger.info("WebSocket connection established: " + session.getId());
         allSessions.put(session.getId(), session);
+        
+        // Extract userId from query parameter
+        String query = session.getUri().getQuery();
+        if (query != null && query.contains("userId=")) {
+            try {
+                Long userId = Long.parseLong(query.split("userId=")[1].split("&")[0]);
+                userSessions.computeIfAbsent(userId, k -> new ConcurrentHashMap<>()).put(session.getId(), session);
+                logger.info("Session " + session.getId() + " mapped to user " + userId);
+            } catch (Exception e) {
+                logger.warning("Could not extract userId from connection: " + e.getMessage());
+            }
+        }
     }
 
     @Override
@@ -66,11 +79,11 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
                     unsubscribeFromMatch(session, chatMessage.getTargetId());
                     break;
                 default:
-                    sendMessage(session, new ChatMessage("error", null, null, "Unknown message type: " + chatMessage.getType(), null, null));
+                    sendMessage(session, new ChatMessage("error", null, null, "Unknown message type: " + chatMessage.getType(), null, null, null));
             }
         } catch (Exception e) {
             logger.severe("Error handling message: " + e.getMessage());
-            sendMessage(session, new ChatMessage("error", null, null, "Error processing message: " + e.getMessage(), null, null));
+            sendMessage(session, new ChatMessage("error", null, null, "Error processing message: " + e.getMessage(), null, null, null));
         }
     }
 
@@ -79,7 +92,7 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
             var savedMessage = messageService.sendTeamMessage(chatMessage.getSenderId(), chatMessage.getTargetId(), chatMessage.getContent());
             broadcastToTeam(chatMessage.getTargetId(), convertToChatMessage(savedMessage));
         } catch (Exception e) {
-            sendMessage(session, new ChatMessage("error", null, null, "Failed to send team message: " + e.getMessage(), null, null));
+            sendMessage(session, new ChatMessage("error", null, null, "Failed to send team message: " + e.getMessage(), null, null, null));
         }
     }
 
@@ -88,7 +101,7 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
             var savedMessage = messageService.sendTeamAudioMessage(chatMessage.getSenderId(), chatMessage.getTargetId(), chatMessage.getAudioUrl());
             broadcastToTeam(chatMessage.getTargetId(), convertToChatMessage(savedMessage));
         } catch (Exception e) {
-            sendMessage(session, new ChatMessage("error", null, null, "Failed to send team audio message: " + e.getMessage(), null, null));
+            sendMessage(session, new ChatMessage("error", null, null, "Failed to send team audio message: " + e.getMessage(), null, null, null));
         }
     }
 
@@ -97,7 +110,7 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
             var savedMessage = messageService.sendMatchMessage(chatMessage.getSenderId(), chatMessage.getTargetId(), chatMessage.getContent());
             broadcastToMatch(chatMessage.getTargetId(), convertToChatMessage(savedMessage));
         } catch (Exception e) {
-            sendMessage(session, new ChatMessage("error", null, null, "Failed to send match message: " + e.getMessage(), null, null));
+            sendMessage(session, new ChatMessage("error", null, null, "Failed to send match message: " + e.getMessage(), null, null, null));
         }
     }
 
@@ -106,7 +119,7 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
             var savedMessage = messageService.sendMatchAudioMessage(chatMessage.getSenderId(), chatMessage.getTargetId(), chatMessage.getAudioUrl());
             broadcastToMatch(chatMessage.getTargetId(), convertToChatMessage(savedMessage));
         } catch (Exception e) {
-            sendMessage(session, new ChatMessage("error", null, null, "Failed to send match audio message: " + e.getMessage(), null, null));
+            sendMessage(session, new ChatMessage("error", null, null, "Failed to send match audio message: " + e.getMessage(), null, null, null));
         }
     }
 
@@ -185,7 +198,8 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
             message.getMatch() != null ? message.getMatch().getId() : null,
             message.getContent(),
             message.getAudioUrl(),
-            message.getSender().getId()
+            message.getSender() != null ? message.getSender().getId() : null,
+            message.getSender() != null ? message.getSender().getUsername() : null
         );
     }
 
@@ -197,6 +211,7 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
         // Remove from all team and match subscriptions
         teamSessions.values().forEach(sessions -> sessions.remove(session.getId()));
         matchSessions.values().forEach(sessions -> sessions.remove(session.getId()));
+        userSessions.values().forEach(sessions -> sessions.remove(session.getId()));
     }
 
     // Public method for sending system messages
@@ -218,6 +233,33 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
         }
     }
 
+    // Push real-time notification to a specific user
+    public void sendNotification(Long userId, Object notification) {
+        Map<String, WebSocketSession> sessions = userSessions.get(userId);
+        if (sessions != null) {
+            String payload;
+            try {
+                // Wrap in a standard message format if needed, or just send raw
+                Map<String, Object> message = new java.util.HashMap<>();
+                message.put("type", "notification");
+                message.put("content", notification);
+                payload = objectMapper.writeValueAsString(message);
+                
+                sessions.values().forEach(session -> {
+                    try {
+                        if (session.isOpen()) {
+                            session.sendMessage(new TextMessage(payload));
+                        }
+                    } catch (Exception e) {
+                        logger.warning("Error sending notification to session " + session.getId());
+                    }
+                });
+            } catch (Exception e) {
+                logger.severe("Error serializing notification: " + e.getMessage());
+            }
+        }
+    }
+
     // ChatMessage DTO
     public static class ChatMessage {
         private String type;
@@ -226,16 +268,18 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
         private String content;
         private String audioUrl;
         private Long senderId;
+        private String senderUsername;
 
         public ChatMessage() {}
 
-        public ChatMessage(String type, Long targetType, Long targetId, String content, String audioUrl, Long senderId) {
+        public ChatMessage(String type, Long targetType, Long targetId, String content, String audioUrl, Long senderId, String senderUsername) {
             this.type = type;
             this.targetType = targetType;
             this.targetId = targetId;
             this.content = content;
             this.audioUrl = audioUrl;
             this.senderId = senderId;
+            this.senderUsername = senderUsername;
         }
 
         // Getters and setters
@@ -256,5 +300,8 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
 
         public Long getSenderId() { return senderId; }
         public void setSenderId(Long senderId) { this.senderId = senderId; }
+
+        public String getSenderUsername() { return senderUsername; }
+        public void setSenderUsername(String senderUsername) { this.senderUsername = senderUsername; }
     }
 }

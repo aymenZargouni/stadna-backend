@@ -75,6 +75,13 @@ public class MatchService {
         List<Match> casualMatches = getByMatchType(Match.MatchType.CASUAL);
         // Process ML Weather & Traffic Probabilities
         for (Match match : casualMatches) {
+            
+            tn.stadna.project.entities.MatchLocation loc = matchLocationRepository.findByMatchId(match.getId()).orElse(null);
+            if(loc != null && loc.getLatitude() != null && loc.getLongitude() != null) {
+                match.setLatitude(loc.getLatitude().doubleValue());
+                match.setLongitude(loc.getLongitude().doubleValue());
+            }
+
             if (match.getStatus() == Match.MatchStatus.SCHEDULED) {
                 MatchProbabilityClient.MLProbabilityResponse response = probabilityClient.getProbability(match);
                 System.out.println("--- ML DEBUG --- Match ID: " + match.getId());
@@ -93,6 +100,26 @@ public class MatchService {
         
         if (match.getMatchType() != Match.MatchType.CASUAL) {
             throw new RuntimeException("Match type must be CASUAL");
+        }
+
+        // --- GEOSPATIAL COLLISION AVOIDANCE ---
+        // Ensures no two matches are booked at the exact same coordinates within a 2-hour timeframe
+        if (match.getMatchDate() != null && lat != null && lon != null) {
+            java.time.LocalDateTime twoHoursBefore = match.getMatchDate().minusHours(2);
+            java.time.LocalDateTime twoHoursAfter = match.getMatchDate().plusHours(2);
+            List<Match> nearbyMatches = filterByDateRange(twoHoursBefore, twoHoursAfter);
+
+            for (Match existingMatch : nearbyMatches) {
+                if (existingMatch.getStatus() == Match.MatchStatus.SCHEDULED) {
+                    tn.stadna.project.entities.MatchLocation existingLoc = matchLocationRepository.findByMatchId(existingMatch.getId()).orElse(null);
+                    if (existingLoc != null && existingLoc.getLatitude() != null && existingLoc.getLongitude() != null) {
+                        // Compare floats/doubles with epsilon if needed, but exact equality works for Leaflet pinned coordinates
+                        if (existingLoc.getLatitude().doubleValue() == lat && existingLoc.getLongitude().doubleValue() == lon) {
+                            throw new RuntimeException("LOCATION_BOOKED: Another active match is already scheduled at this exact stadium during this time block. Please select a time at least 2 hours apart.");
+                        }
+                    }
+                }
+            }
         }
 
         User user = userRepository.findById(creatorUserId)

@@ -9,12 +9,10 @@ import os
 # 1. Data Acquisition
 print("--- 1. Data Acquisition ---")
 weather_path = '../weather.csv'
-traffic_path = '../traffic_data.csv'
 
 try:
     weather_df = pd.read_csv(weather_path)
-    traffic_df = pd.read_csv(traffic_path)
-    print("Successfully loaded weather.csv and traffic_data.csv")
+    print("Successfully loaded weather.csv")
 except Exception as e:
     print(f"Error loading datasets: {e}")
     exit(1)
@@ -29,20 +27,9 @@ for col in weather_cols:
         weather_df[col] = pd.to_numeric(weather_df[col], errors='coerce')
         weather_df[col].fillna(weather_df[col].mean(), inplace=True) # Impute missing values
 
-# Keep relevant for traffic
-traffic_cols = ['Vehicles', 'Accidents']
-for col in traffic_cols:
-    if col in traffic_df.columns:
-        traffic_df[col] = pd.to_numeric(traffic_df[col], errors='coerce')
-        traffic_df[col].fillna(traffic_df[col].mean(), inplace=True)
-
 # Generate synthetic combinations (Cross-join random sample for a dataset of 5000 instances)
 sample_size = 5000
-weather_sample = weather_df[weather_cols].sample(n=sample_size, replace=True).reset_index(drop=True)
-traffic_sample = traffic_df[traffic_cols].sample(n=sample_size, replace=True).reset_index(drop=True)
-
-# Combine into a single ML dataset
-dataset = pd.concat([weather_sample, traffic_sample], axis=1)
+dataset = weather_df[weather_cols].sample(n=sample_size, replace=True).reset_index(drop=True)
 
 # Synthetic Target Engineering with Probabilistic Noise for "Warning" States
 import random
@@ -50,11 +37,9 @@ def is_match_possible(row):
     # Extreme weather guarantees cancellation (DANGER)
     if row['Rainfall'] > 15.0 or row['WindGustSpeed'] > 60.0:
         return 0 
-    if row['Accidents'] >= 1 or row['Vehicles'] > 450:
-        return 0 
 
     # Moderate conditions introduce ambiguity (creates WARNING probabilities like 0.4 to 0.6)
-    if row['Rainfall'] > 5.0 or (row['Vehicles'] > 200 and row['Vehicles'] <= 450):
+    if row['Rainfall'] > 5.0 or row['WindGustSpeed'] > 40.0:
         return random.choice([0, 1]) 
 
     # Pristine conditions guarantee occurrence (SAFE)
@@ -62,7 +47,7 @@ def is_match_possible(row):
 
 dataset['match_possible'] = dataset.apply(is_match_possible, axis=1)
 
-X = dataset[weather_cols + traffic_cols]
+X = dataset[weather_cols]
 y = dataset['match_possible']
 print("Target Distribution:")
 print(y.value_counts())

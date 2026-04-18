@@ -38,11 +38,6 @@ public class MatchProbabilityClient {
             random.setSeed(seed);
             Map<String, Object> requestBody = new HashMap<>();
 
-            // 1. Stochastic Traffic (Cannot fetch real-time global traffic for free natively)
-            boolean isBadDay = random.nextDouble() > 0.7;
-            requestBody.put("Vehicles", isBadDay ? (400 + random.nextDouble() * 300) : (50 + random.nextDouble() * 200));
-            requestBody.put("Accidents", isBadDay ? (random.nextInt(3)) : 0);
-
             // 2. OpenWeatherMap Real-World Integration
             boolean liveWeatherSuccess = false;
             try {
@@ -77,8 +72,9 @@ public class MatchProbabilityClient {
                 System.err.println("[OWM WARNING] OpenWeatherMap failed (falling back to generated): " + owme.getMessage());
             }
 
-            // 3. Fallback Weather (If location missing or API Key not yet fully activated)
+            // 2. Fallback Weather (If location missing or API Key not yet fully activated)
             if (!liveWeatherSuccess) {
+                boolean isBadDay = random.nextDouble() > 0.7;
                 requestBody.put("Rainfall", isBadDay ? (10 + random.nextDouble() * 30) : (random.nextDouble() * 5));
                 requestBody.put("WindGustSpeed", isBadDay ? (40 + random.nextDouble() * 40) : (10 + random.nextDouble() * 20));
                 requestBody.put("MaxTemp", 15 + random.nextDouble() * 20);
