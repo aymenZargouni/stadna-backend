@@ -49,10 +49,15 @@ public class Team {
     @Builder.Default
     @Column(name = "max_members", nullable = false)
     private Integer maxMembers = 7;
+    @Column(name = "latitude")
+    private Double latitude;
+
+    @Column(name = "longitude")
+    private Double longitude;
 
     // L'enum (à mettre à la fin de la classe Team ou dans un fichier séparé)
     public enum TeamStatus {
-        ACTIVE, IN_MATCH, CLOSED
+        ACTIVE, IN_MATCH, CLOSED,BUILDING
     }
 
     // ===== CAPTAIN FK =====

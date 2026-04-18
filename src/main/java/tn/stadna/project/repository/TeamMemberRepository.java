@@ -18,7 +18,7 @@ public interface TeamMemberRepository extends JpaRepository<TeamMember, Long> {
     long countByTeamId(Long teamId);
     boolean existsByUserIdAndTeamIdNot(Long userId, Long teamId);
     // check user already in ACTIVE team
-   boolean existsByUserIdAndIsActiveTrue(Long userId);
+    boolean existsByUserIdAndIsActiveTrue(Long userId);
     // get pending requests
     List<TeamMember> findByTeamIdAndIsActiveFalse(Long teamId);
 
@@ -34,12 +34,13 @@ public interface TeamMemberRepository extends JpaRepository<TeamMember, Long> {
     List<TeamMember> findByUserIdAndIsActiveFalse(Long userId);
     boolean existsByUserIdAndTeam_StatusIn(Long userId, List<Team.TeamStatus> statuses);
 
-     List<TeamMember> findByTeamIdAndIsActiveTrue(Long teamId);
+    List<TeamMember> findByTeamIdAndIsActiveTrue(Long teamId);
     @Query("SELECT COUNT(tm) > 0 FROM TeamMember tm JOIN tm.team t WHERE tm.userId = :userId AND t.status IN :statuses")
     boolean existsByUserIdAndTeamStatusIn(
             @Param("userId") Long userId,
             @Param("statuses") List<Team.TeamStatus> statuses
     );
     void deleteAllByTeamId(Long teamId);
+    List<TeamMember> findByUserId(Long userId);
 
 }
