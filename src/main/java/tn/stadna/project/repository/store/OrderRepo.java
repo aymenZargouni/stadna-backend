@@ -38,4 +38,14 @@ public interface OrderRepo extends JpaRepository<Order, Long> {
               AND (o.updatedAt IS NULL OR o.updatedAt < :cutoff)
             """)
     List<Order> findExpiredCarts(@Param("cutoff") Instant cutoff);
+
+    @Query("""
+            SELECT DISTINCT o FROM Order o
+            LEFT JOIN FETCH o.orderItems oi
+            LEFT JOIN FETCH oi.product p
+            LEFT JOIN FETCH p.category
+            WHERE o.userId = :userId AND o.status <> tn.stadna.project.entities.store.Order$Status.CART
+            ORDER BY o.id DESC
+            """)
+    List<Order> findByUserIdNonCart(@Param("userId") String userId);
 }

@@ -10,6 +10,8 @@ import tn.stadna.project.controller.StoreManagement.dto.PaymentInit;
 import tn.stadna.project.entities.store.Order;
 import tn.stadna.project.entities.store.OrderItem;
 import tn.stadna.project.entities.store.Product;
+import tn.stadna.project.notification.OrderNotificationService;
+import tn.stadna.project.notification.StockAlertService;
 import tn.stadna.project.repository.store.OrderRepo;
 import tn.stadna.project.repository.store.ProductRepo;
 
@@ -25,16 +27,22 @@ public class CartService {
     private final ProductRepo productRepo;
     private final CartExpirationService cartExpirationService;
     private final PaymentPreparationService paymentPreparationService;
+    private final OrderNotificationService orderNotificationService;
+    private final StockAlertService stockAlertService;
 
     public CartService(
             OrderRepo orderRepo,
             ProductRepo productRepo,
             CartExpirationService cartExpirationService,
-            PaymentPreparationService paymentPreparationService) {
+            PaymentPreparationService paymentPreparationService,
+            OrderNotificationService orderNotificationService,
+            StockAlertService stockAlertService) {
         this.orderRepo = orderRepo;
         this.productRepo = productRepo;
         this.cartExpirationService = cartExpirationService;
         this.paymentPreparationService = paymentPreparationService;
+        this.orderNotificationService = orderNotificationService;
+        this.stockAlertService = stockAlertService;
     }
 
     @Transactional(readOnly = true)
@@ -140,7 +148,7 @@ public class CartService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cart is empty");
         }
 
-        cart.setStatus(Order.Status.PENDING);
+        cart.setStatus(Order.Status.PLACED);
         cart.setDate(LocalDate.now());
         cart.setShippingAddress(req.shippingAddress().trim());
         cart.setRecipientName(req.recipientName().trim());
@@ -152,6 +160,7 @@ public class CartService {
         cart.setPaymentMethod(method);
 
         Order saved = orderRepo.save(cart);
+        orderNotificationService.onStatusChanged(saved, Order.Status.CART);
         PaymentInit init = paymentPreparationService != null ? paymentPreparationService.prepare(method, saved) : null;
         return new CheckoutResponse(saved, init);
     }
@@ -208,24 +217,27 @@ public class CartService {
 
     private void reserveStock(Product product, int qty) {
         if (qty <= 0) return;
-        int stock = product.getNbInStore() == null ? 0 : product.getNbInStore();
-        if (qty > stock) {
+        int stockBefore = product.getNbInStore() == null ? 0 : product.getNbInStore();
+        if (qty > stockBefore) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Not enough stock for " + product.getName());
         }
-        int left = stock - qty;
+        int left = stockBefore - qty;
         product.setNbInStore(left);
         if (left <= 0) {
             product.setAvailable(false);
         }
         productRepo.save(product);
+        stockAlertService.onStockNumberChanged(product.getId(), stockBefore, left);
     }
 
     private void releaseStock(Product product, int qty) {
         if (qty <= 0) return;
-        int stock = product.getNbInStore() == null ? 0 : product.getNbInStore();
-        product.setNbInStore(stock + qty);
+        int before = product.getNbInStore() == null ? 0 : product.getNbInStore();
+        int after = before + qty;
+        product.setNbInStore(after);
         product.setAvailable(true);
         productRepo.save(product);
+        stockAlertService.onStockNumberChanged(product.getId(), before, after);
     }
 
     private static void recalcTotal(Order cart) {

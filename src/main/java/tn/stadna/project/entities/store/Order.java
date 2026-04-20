@@ -59,8 +59,11 @@ public class Order {
     public enum Status {
         /** Open shopping cart (not placed yet) */
         CART,
-        PENDING,
-        COMPLETED,
+        /** Checkout completed — order received */
+        PLACED,
+        CONFIRMED,
+        PREPARING,
+        DELIVERED,
         CANCELLED
     }
 

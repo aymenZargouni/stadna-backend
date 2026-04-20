@@ -1,4 +1,4 @@
-package tn.stadna.project.controller.stadiumManagementController;
+package tn.stadna.project.controller.StadiumManagementController;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import tn.stadna.project.entities.Stadium;
 
 import jakarta.validation.Valid;
-import tn.stadna.project.services.stadiumServices.StadiumService;
+import tn.stadna.project.services.StadiumServices.StadiumService;
 
 import java.util.List;
 import java.util.Optional;

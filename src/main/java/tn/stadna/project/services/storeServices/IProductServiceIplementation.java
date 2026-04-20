@@ -8,6 +8,7 @@ import org.springframework.web.server.ResponseStatusException;
 import tn.stadna.project.entities.store.Order;
 import tn.stadna.project.entities.store.OrderItem;
 import tn.stadna.project.entities.store.Product;
+import tn.stadna.project.notification.StockAlertService;
 import tn.stadna.project.repository.store.OrderItemRepository;
 import tn.stadna.project.repository.store.OrderRepo;
 import tn.stadna.project.repository.store.ProductRepo;
@@ -36,21 +37,36 @@ public class IProductServiceIplementation implements IProductService {
     @Autowired
     private OrderRepo orderRepo;
 
+    @Autowired
+    private StockAlertService stockAlertService;
+
     @Override
     public Product addProduct(Product p) {
-        return productRepository.save(p);
+        Product saved = productRepository.save(p);
+        if (saved.getId() != null) {
+            int nb = saved.getNbInStore() == null ? 0 : saved.getNbInStore();
+            stockAlertService.onStockNumberChanged(saved.getId(), null, nb);
+        }
+        return saved;
     }
 
     @Override
     @Transactional
     public Product updateProduct(Product p) {
         Long id = p.getId();
+        Integer oldStock = null;
         if (id != null) {
+            oldStock = productRepository.findById(id).map(Product::getNbInStore).orElse(null);
             productRepository.findById(id).ifPresent(old -> {
                 cleanupRemovedImageFiles(old, p);
             });
         }
-        return productRepository.save(p);
+        Product saved = productRepository.save(p);
+        if (saved.getId() != null) {
+            int nb = saved.getNbInStore() == null ? 0 : saved.getNbInStore();
+            stockAlertService.onStockNumberChanged(saved.getId(), oldStock, nb);
+        }
+        return saved;
     }
 
     @Override
