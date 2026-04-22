@@ -12,18 +12,32 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
+import tn.stadna.project.entities.User;
+import tn.stadna.project.repository.UserRepository;
 import tn.stadna.project.services.userServices.JwtService;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
+    private final UserRepository userRepository;
 
-    public JwtAuthenticationFilter(JwtService jwtService) {
+    public JwtAuthenticationFilter(JwtService jwtService, UserRepository userRepository) {
         this.jwtService = jwtService;
+        this.userRepository = userRepository;
+    }
+
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        if (!"POST".equalsIgnoreCase(request.getMethod())) {
+            return false;
+        }
+        String uri = request.getRequestURI();
+        return uri.contains("/api/users/login") || uri.contains("/api/users/register");
     }
 
     @Override
@@ -49,6 +63,18 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             String username = claims.getSubject();
             String role = claims.get("role", String.class);
             if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+                boolean blocked = userRepository
+                        .findByUsername(username)
+                        .map(User::isBlocked)
+                        .orElse(false);
+                if (blocked) {
+                    SecurityContextHolder.clearContext();
+                    response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+                    response.setCharacterEncoding(StandardCharsets.UTF_8.name());
+                    response.setContentType("application/json");
+                    response.getWriter().write("{\"message\":\"This account has been disabled.\"}");
+                    return;
+                }
                 var authority = new SimpleGrantedAuthority("ROLE_" + (role != null ? role : "USER"));
                 var auth = new UsernamePasswordAuthenticationToken(
                         username,

@@ -9,16 +9,24 @@ import tn.stadna.project.repository.UserRepository;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
+
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class UserService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final FaceRecognitionService faceRecognitionService;
 
-    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public UserService(
+            UserRepository userRepository,
+            PasswordEncoder passwordEncoder,
+            FaceRecognitionService faceRecognitionService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.faceRecognitionService = faceRecognitionService;
     }
 
     public List<User> getAll() {
@@ -36,6 +44,39 @@ public class UserService {
         }
         return userRepository.findByUsername(username)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+    }
+
+    /**
+     * Resolve login identifier as username (exact) or email (case-insensitive).
+     */
+    public Optional<User> findForLocalLogin(String login) {
+        if (login == null || login.isBlank()) {
+            return Optional.empty();
+        }
+        String trimmed = login.trim();
+        return userRepository.findByUsername(trimmed)
+                .or(() -> userRepository.findByEmailIgnoreCase(trimmed));
+    }
+
+    @Transactional
+    public User incrementFailedPasswordAttempts(Long userId) {
+        User user = getById(userId);
+        int next = user.getFailedPasswordAttempts() + 1;
+        user.setFailedPasswordAttempts(next);
+        if (next >= 3) {
+            user.setBlocked(true);
+            user.setBlockReason(User.BlockReason.PASSWORD_ATTEMPTS);
+        }
+        return userRepository.save(user);
+    }
+
+    @Transactional
+    public void resetFailedPasswordAttempts(Long userId) {
+        User user = getById(userId);
+        if (user.getFailedPasswordAttempts() != 0) {
+            user.setFailedPasswordAttempts(0);
+            userRepository.save(user);
+        }
     }
 
     public User create(User user) {
@@ -127,6 +168,41 @@ public class UserService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found");
         }
         userRepository.deleteById(id);
+    }
+
+    /**
+     * Admin: enable or disable login/API access for a user.
+     */
+    public User setBlocked(Long id, boolean blocked, String actingAdminUsername) {
+        User user = getById(id);
+        if (blocked
+                && actingAdminUsername != null
+                && actingAdminUsername.equalsIgnoreCase(user.getUsername())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "You cannot block your own account.");
+        }
+        user.setBlocked(blocked);
+        if (blocked) {
+            user.setBlockReason(User.BlockReason.ADMIN);
+        } else {
+            user.setBlockReason(null);
+            user.setFailedPasswordAttempts(0);
+        }
+        return userRepository.save(user);
+    }
+
+    @Transactional
+    public User enrollFaceLogin(String username, List<Double> descriptor) {
+        String json = faceRecognitionService.serializeDescriptor(descriptor);
+        User user = getByUsername(username);
+        user.setFaceDescriptorJson(json);
+        return userRepository.save(user);
+    }
+
+    @Transactional
+    public void removeFaceLogin(String username) {
+        User user = getByUsername(username);
+        user.setFaceDescriptorJson(null);
+        userRepository.save(user);
     }
 
     private void validateForCreateOrUpdate(User user, boolean isCreate) {

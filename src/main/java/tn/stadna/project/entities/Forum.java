@@ -1,6 +1,7 @@
 package tn.stadna.project.entities;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -9,11 +10,14 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "forums")
@@ -36,6 +40,38 @@ public class Forum {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "author_id", referencedColumnName = "id")
     private User author;
+
+    @Column(name = "parent_id", insertable = false, updatable = false)
+    private Long parentId;
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "parent_id", referencedColumnName = "id")
+    private Forum parent;
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "parent", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Forum> replies = new ArrayList<>();
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "forum", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ForumVote> votes = new ArrayList<>();
+
+    @Column(name = "like_count", nullable = false)
+    private int likeCount = 0;
+
+    @Column(name = "dislike_count", nullable = false)
+    private int dislikeCount = 0;
+
+    /** HAPPY | NEUTRAL | SAD | MAD from optional Python sentiment service */
+    @Column(name = "sentiment_mood", length = 20)
+    private String sentimentMood;
+
+    @Column(name = "sentiment_score")
+    private Double sentimentScore;
+
+    @Column(name = "sentiment_raw_label", length = 64)
+    private String sentimentRawLabel;
 
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
@@ -97,6 +133,79 @@ public class Forum {
         if (author != null) {
             this.authorId = author.getId();
         }
+    }
+
+    public Long getParentId() {
+        return parentId;
+    }
+
+    public void setParentId(Long parentId) {
+        this.parentId = parentId;
+    }
+
+    public Forum getParent() {
+        return parent;
+    }
+
+    public void setParent(Forum parent) {
+        this.parent = parent;
+        this.parentId = parent != null ? parent.getId() : null;
+    }
+
+    public List<Forum> getReplies() {
+        return replies;
+    }
+
+    public void setReplies(List<Forum> replies) {
+        this.replies = replies;
+    }
+
+    public List<ForumVote> getVotes() {
+        return votes;
+    }
+
+    public void setVotes(List<ForumVote> votes) {
+        this.votes = votes;
+    }
+
+    public int getLikeCount() {
+        return likeCount;
+    }
+
+    public void setLikeCount(int likeCount) {
+        this.likeCount = likeCount;
+    }
+
+    public int getDislikeCount() {
+        return dislikeCount;
+    }
+
+    public void setDislikeCount(int dislikeCount) {
+        this.dislikeCount = dislikeCount;
+    }
+
+    public String getSentimentMood() {
+        return sentimentMood;
+    }
+
+    public void setSentimentMood(String sentimentMood) {
+        this.sentimentMood = sentimentMood;
+    }
+
+    public Double getSentimentScore() {
+        return sentimentScore;
+    }
+
+    public void setSentimentScore(Double sentimentScore) {
+        this.sentimentScore = sentimentScore;
+    }
+
+    public String getSentimentRawLabel() {
+        return sentimentRawLabel;
+    }
+
+    public void setSentimentRawLabel(String sentimentRawLabel) {
+        this.sentimentRawLabel = sentimentRawLabel;
     }
 
     public LocalDateTime getCreatedAt() {
