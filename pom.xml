@@ -75,8 +75,6 @@
             <artifactId>spring-boot-starter-webmvc-test</artifactId>
             <scope>test</scope>
         </dependency>
-<<<<<<< Updated upstream
-=======
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
@@ -93,7 +91,6 @@
             <artifactId>stripe-java</artifactId>
             <version>24.22.0</version>
         </dependency>
->>>>>>> Stashed changes
     </dependencies>
 
     <build>
