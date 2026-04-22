@@ -11,4 +11,11 @@ public interface IOrderService {
     List<Order> getAllOrders();
     Order getOrderById(Long id);
 
+    List<Order> listNonCartForUser(String userId);
+
+    /** Owner or admin; loads items. */
+    Order getOrderForViewer(Long id, String username, boolean admin);
+
+    /** Updates status without dropping line items (loads order with items first). */
+    Order updateOrderStatus(Long id, Order.Status newStatus);
 }

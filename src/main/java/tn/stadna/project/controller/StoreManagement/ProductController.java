@@ -11,10 +11,10 @@ import java.util.List;
 
 @RestController
 @AllArgsConstructor
-@Tag(name= "Gestion des produits",description = "Crud des produits")
 @CrossOrigin(origins = "http://localhost:4200")
-
+@Tag(name= "Gestion des produits",description = "Crud des produits")
 @RequestMapping("/api/products")
+
 public class ProductController {
 
     private IProductService productService;
@@ -38,6 +38,12 @@ public class ProductController {
     @GetMapping("/getAllProducts")
     public List<Product> getAllProducts() {
         return productService.getAllProducts();
+    }
+
+    /** Public storefront: products marked available (excludes admin-disabled); out-of-stock included */
+    @GetMapping("/catalog")
+    public List<Product> getCatalog() {
+        return productService.getCatalogProducts();
     }
 
     @GetMapping("/getProductById/{id}")

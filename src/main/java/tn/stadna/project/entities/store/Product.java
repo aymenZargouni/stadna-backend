@@ -1,5 +1,6 @@
 package tn.stadna.project.entities.store;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -21,10 +22,14 @@ public class Product {
 
     private String name;
     private String description;
-    private String category;
     private double price;
     private Integer nbInStore;
     private boolean available = true;
+
+    @Column
+    private String imageUrl;
+    @ElementCollection
+    private List<String> imageUrls;
 
     @Column(updatable = false)
     LocalDateTime createdAt;
@@ -41,6 +46,11 @@ public class Product {
         updatedAt = LocalDateTime.now();
     }
 
-    @OneToMany
+    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL)
+    @JsonIgnore
     private List<OrderItem> orderItems;
+
+    @ManyToOne
+    @JoinColumn(name = "category_id")
+    private Category category;
 }
