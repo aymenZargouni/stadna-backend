@@ -5,7 +5,9 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import tn.stadna.project.entities.CasualMatch;
 import tn.stadna.project.entities.Match;
+import tn.stadna.project.entities.SkillLevel;
 import tn.stadna.project.services.eventServices.MatchService;
 
 import java.time.LocalDateTime;
@@ -83,7 +85,6 @@ public class MatchController {
         return ResponseEntity.ok(matchService.getByTournament(tournamentId));
     }
 
-    // Get casual matches
     @GetMapping("/casual")
     public ResponseEntity<List<Match>> getCasualMatches() {
         return ResponseEntity.ok(matchService.getCasualMatches());
@@ -93,13 +94,13 @@ public class MatchController {
     @PostMapping("/casual")
     public ResponseEntity<Match> createCasualMatch(@RequestBody Map<String, Object> request) {
         try {
-            Match match = new Match();
+            CasualMatch match = new CasualMatch();
             match.setMatchDate(LocalDateTime.parse((String) request.get("matchDate")));
             match.setMatchType(Match.MatchType.CASUAL);
             match.setCreatorUserId(((Number) request.get("creatorUserId")).longValue());
             
             if (request.containsKey("skillLevel")) {
-                match.setSkillLevel(Match.SkillLevel.valueOf((String) request.get("skillLevel")));
+                match.setSkillLevel(SkillLevel.valueOf((String) request.get("skillLevel")));
             }
             
             if (request.containsKey("isPrivate")) {
@@ -113,14 +114,15 @@ public class MatchController {
                 match.setDescription((String) request.get("description"));
             }
 
+
             String teamName = (String) request.get("teamName");
             String address = (String) request.get("address");
             Double latitude = request.get("latitude") != null ? ((Number) request.get("latitude")).doubleValue() : null;
             Double longitude = request.get("longitude") != null ? ((Number) request.get("longitude")).doubleValue() : null;
-            Integer maxDistanceKm = request.get("maxDistanceKm") != null ? ((Number) request.get("maxDistanceKm")).intValue() : 50;
             Long creatorUserId = ((Number) request.get("creatorUserId")).longValue();
+            Long stadiumId = request.get("stadiumId") != null ? ((Number) request.get("stadiumId")).longValue() : null;
             
-            Match createdMatch = matchService.createCasualMatch(match, creatorUserId, teamName, address, latitude, longitude, maxDistanceKm);
+            Match createdMatch = matchService.createCasualMatch(match, creatorUserId, teamName, address, latitude, longitude, stadiumId);
             return ResponseEntity.ok(createdMatch);
         } catch (Exception e) {
             e.printStackTrace();

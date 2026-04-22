@@ -3,6 +3,8 @@ package tn.stadna.project.controller.recommendation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import tn.stadna.project.entities.SkillLevel;
+import tn.stadna.project.entities.Position;
 import tn.stadna.project.entities.UserProfile;
 import tn.stadna.project.repository.UserProfileRepository;
 import tn.stadna.project.repository.UserRepository;
@@ -33,10 +35,10 @@ public class UserProfileController {
             }
             
             if (payload.containsKey("skillLevel")) {
-                profile.setSkillLevel(tn.stadna.project.entities.Match.SkillLevel.valueOf(payload.get("skillLevel").toString()));
+                profile.setSkillLevel(SkillLevel.valueOf(payload.get("skillLevel").toString()));
             }
             if (payload.containsKey("preferredPosition")) {
-                profile.setPreferredPosition(tn.stadna.project.entities.Position.valueOf(payload.get("preferredPosition").toString()));
+                profile.setPreferredPosition(Position.valueOf(payload.get("preferredPosition").toString()));
             }
             if (payload.containsKey("maxDistanceKm")) {
                 profile.setMaxDistanceKm(Integer.valueOf(payload.get("maxDistanceKm").toString()));

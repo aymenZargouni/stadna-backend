@@ -50,7 +50,7 @@ public class Tournament {
 
     @OneToMany(mappedBy = "tournament", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference(value = "tournament-matches")
-    private List<Match> matches;
+    private List<TournamentMatch> matches;
 
     @OneToMany(mappedBy = "tournament", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference(value = "tournament-infos")

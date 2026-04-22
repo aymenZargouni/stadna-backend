@@ -56,7 +56,7 @@ public class TournamentGeneratorService {
         int firstRoundMatches = bracketSize / 2;
 
         LocalDate startDate = tournament.getStartDate();
-        List<Match> matches = new ArrayList<>();
+        List<TournamentMatch> matches = new ArrayList<>();
         List<TournamentMatchInfo> matchInfos = new ArrayList<>();
 
         // Shuffle teams for random bracket positioning
@@ -70,10 +70,11 @@ public class TournamentGeneratorService {
             
             for (int i = 0; i < matchesInRound; i++) {
                 // Create match
-                Match match = new Match();
+                TournamentMatch match = new TournamentMatch();
                 match.setTournament(tournament);
                 match.setMatchDate(startDate.plusDays((rounds - round) * 3L).atStartOfDay()); // 3 days between rounds
                 match.setStatus(Match.MatchStatus.SCHEDULED);
+                match.setMatchSource(Match.MatchSource.SYSTEM);
                 match.setMaxPlayersPerTeam(6);
                 match.setHomeTeamParticipants(0);
                 match.setAwayTeamParticipants(0);
@@ -89,7 +90,7 @@ public class TournamentGeneratorService {
                     }
                 }
 
-                match = matchRepository.save(match);
+                match = (TournamentMatch) matchRepository.save(match);
                 matches.add(match);
 
                 // Create tournament match info
@@ -111,7 +112,7 @@ public class TournamentGeneratorService {
             int matchesInNextRound = matchesInCurrentRound / 2;
 
             for (int i = 0; i < matchesInNextRound; i++) {
-                Match nextMatch = matches.get(nextRoundStart + i);
+                TournamentMatch nextMatch = matches.get(nextRoundStart + i);
                 // First match winner goes to next match home
                 matchInfos.get(currentRoundStart + (i * 2)).setNextMatchId(nextMatch.getId());
                 // Second match winner goes to next match away
@@ -127,23 +128,24 @@ public class TournamentGeneratorService {
         // Generate all combinations of teams playing each other (round-robin)
         LocalDate startDate = tournament.getStartDate();
         
-        List<Match> matches = new ArrayList<>();
+        List<TournamentMatch> matches = new ArrayList<>();
         List<TournamentMatchInfo> matchInfos = new ArrayList<>();
 
         int matchNumber = 1;
         for (int i = 0; i < numberOfTeams; i++) {
             for (int j = i + 1; j < numberOfTeams; j++) {
                 // Create match
-                Match match = new Match();
+                TournamentMatch match = new TournamentMatch();
                 match.setTournament(tournament);
                 match.setHomeTeamId(teamIds.get(i));
                 match.setAwayTeamId(teamIds.get(j));
                 match.setMatchDate(startDate.plusDays(matchNumber - 1).atStartOfDay());
                 match.setStatus(Match.MatchStatus.SCHEDULED);
+                match.setMatchSource(Match.MatchSource.SYSTEM);
                 match.setMaxPlayersPerTeam(6);
                 match.setHomeTeamParticipants(0);
                 match.setAwayTeamParticipants(0);
-                match = matchRepository.save(match);
+                match = (TournamentMatch) matchRepository.save(match);
                 matches.add(match);
 
                 // Create tournament match info
@@ -168,3 +170,4 @@ public class TournamentGeneratorService {
         return index;
     }
 }
+

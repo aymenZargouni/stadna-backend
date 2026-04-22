@@ -29,8 +29,16 @@ public interface MatchParticipantRepository extends JpaRepository<MatchParticipa
 
     // SOCIAL SIGNAL: Count participants who share a specific skill level
     @Query("SELECT COUNT(mp) FROM MatchParticipant mp JOIN UserProfile up ON mp.user.id = up.userId WHERE mp.match.id = :matchId AND up.skillLevel = :skillLevel")
-    long countByMatchIdAndUserSkillLevel(Long matchId, tn.stadna.project.entities.Match.SkillLevel skillLevel);
+    long countByMatchIdAndUserSkillLevel(Long matchId, tn.stadna.project.entities.SkillLevel skillLevel);
 
     // Delete a participant (when user leaves)
     void deleteByMatchIdAndUserId(Long matchId, Long userId);
+
+    @Query("SELECT mp FROM MatchParticipant mp JOIN Match m ON mp.match.id = m.id " +
+           "WHERE mp.user.id = :userId AND m.matchDate BETWEEN :startDate AND :endDate")
+    List<MatchParticipant> findUserMatchesInTimeRange(Long userId, java.time.LocalDateTime startDate, java.time.LocalDateTime endDate);
+
+    // POSITION SCARCITY: Count participants who share a specific preferred position
+    @Query("SELECT COUNT(mp) FROM MatchParticipant mp JOIN UserProfile up ON mp.user.id = up.userId WHERE mp.match.id = :matchId AND up.preferredPosition = :position")
+    long countByMatchIdAndUserPosition(Long matchId, tn.stadna.project.entities.Position position);
 }

@@ -62,6 +62,8 @@ public class StadiumService {
         existingStadium.setClosingTime(stadiumDetails.getClosingTime());
         existingStadium.setSurfaceType(stadiumDetails.getSurfaceType());
         existingStadium.setImageUrl(stadiumDetails.getImageUrl());
+        existingStadium.setLatitude(stadiumDetails.getLatitude());
+        existingStadium.setLongitude(stadiumDetails.getLongitude());
 
         validateStadium(existingStadium);
         validateTimeLogic(existingStadium);

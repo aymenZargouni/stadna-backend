@@ -21,11 +21,10 @@ public class Stadium {
     @Column(nullable = false, length = 200)
     private String location;
 
-    @Column(name = "latitude")
-    private Double latitude;
-
-    @Column(name = "longitude")
-    private Double longitude;
+    @OneToOne(mappedBy = "stadium", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @com.fasterxml.jackson.annotation.JsonUnwrapped
+    @com.fasterxml.jackson.annotation.JsonManagedReference(value = "stadium-location")
+    private StadiumLocation stadiumLocation;
 
     @NotNull(message = "Capacity is required")
     @Positive(message = "Capacity must be positive")
@@ -95,20 +94,43 @@ public class Stadium {
         this.location = location;
     }
 
+    public StadiumLocation getStadiumLocation() {
+        return stadiumLocation;
+    }
+
+    public void setStadiumLocation(StadiumLocation stadiumLocation) {
+        this.stadiumLocation = stadiumLocation;
+        if (stadiumLocation != null) {
+            stadiumLocation.setStadium(this);
+        }
+    }
+
+    @Transient
     public Double getLatitude() {
-        return latitude;
+        return stadiumLocation != null ? stadiumLocation.getLatitude() : null;
     }
 
+    @Transient
     public void setLatitude(Double latitude) {
-        this.latitude = latitude;
+        if (stadiumLocation == null) {
+            stadiumLocation = new StadiumLocation();
+            stadiumLocation.setStadium(this);
+        }
+        stadiumLocation.setLatitude(latitude);
     }
 
+    @Transient
     public Double getLongitude() {
-        return longitude;
+        return stadiumLocation != null ? stadiumLocation.getLongitude() : null;
     }
 
+    @Transient
     public void setLongitude(Double longitude) {
-        this.longitude = longitude;
+        if (stadiumLocation == null) {
+            stadiumLocation = new StadiumLocation();
+            stadiumLocation.setStadium(this);
+        }
+        stadiumLocation.setLongitude(longitude);
     }
 
     public Integer getCapacity() {

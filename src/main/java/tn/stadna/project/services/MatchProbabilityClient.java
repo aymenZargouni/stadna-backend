@@ -94,8 +94,7 @@ public class MatchProbabilityClient {
             return response.getBody();
             
         } catch (Exception e) {
-            System.err.println("[ML ERROR] Failed to reach Flask probability server: " + e.getMessage());
-            // Fallback response if python server is offline
+            // Silently fallback if python server is offline to avoid log noise
             MLProbabilityResponse fallback = new MLProbabilityResponse();
             fallback.setProbability(0.99);
             fallback.setVerdict("SAFE");

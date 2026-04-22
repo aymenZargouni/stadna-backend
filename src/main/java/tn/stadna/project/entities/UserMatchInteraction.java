@@ -2,6 +2,7 @@ package tn.stadna.project.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import java.time.LocalDateTime;
 
 @Entity
@@ -21,6 +22,7 @@ public class UserMatchInteraction {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
+    @JsonBackReference(value = "match-interactions")
     @ManyToOne
     @JoinColumn(name = "match_id", nullable = false)
     private Match match;

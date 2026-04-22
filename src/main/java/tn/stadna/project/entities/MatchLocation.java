@@ -2,6 +2,7 @@ package tn.stadna.project.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import java.math.BigDecimal;
 
 @Entity
@@ -17,6 +18,7 @@ public class MatchLocation {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @JsonBackReference(value = "match-location")
     @OneToOne
     @JoinColumn(name = "match_id", nullable = false, unique = true)
     private Match match;

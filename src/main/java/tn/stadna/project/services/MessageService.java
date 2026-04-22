@@ -48,6 +48,12 @@ public class MessageService {
         
         Message saved = messageRepository.save(message);
 
+        // Explicitly hydrate sender for real-time broadcast
+        if (saved.getSender() != null) {
+            String username = saved.getSender().getUsername();
+            System.out.println("[MessageService] Sending team message from: " + username);
+        }
+
         // Notify team members
         teamMemberRepository.findByTeamId(teamId).forEach(member -> {
             if (!member.getUser().getId().equals(senderId)) {
@@ -112,6 +118,12 @@ public class MessageService {
         
         Message saved = messageRepository.save(message);
 
+        // Explicitly hydrate sender for real-time broadcast
+        if (saved.getSender() != null) {
+            String username = saved.getSender().getUsername();
+            System.out.println("[MessageService] Sending match message from: " + username);
+        }
+
         // Notify match participants
         matchParticipantRepository.findByMatchId(matchId).forEach(participant -> {
             if (!participant.getUser().getId().equals(senderId)) {
@@ -143,6 +155,12 @@ public class MessageService {
         message.setAudioUrl(audioUrl);
         
         Message saved = messageRepository.save(message);
+
+        // Explicitly hydrate sender for real-time broadcast
+        if (saved.getSender() != null) {
+            String username = saved.getSender().getUsername();
+            System.out.println("[MessageService] Sending match audio from: " + username);
+        }
 
         // Notify match participants
         matchParticipantRepository.findByMatchId(matchId).forEach(participant -> {

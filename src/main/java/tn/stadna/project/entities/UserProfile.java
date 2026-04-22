@@ -26,7 +26,7 @@ public class UserProfile implements Persistable<Long> {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "skill_level")
-    private Match.SkillLevel skillLevel;
+    private SkillLevel skillLevel;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "preferred_position")
