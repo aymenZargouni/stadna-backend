@@ -23,7 +23,7 @@ public class Booking {
     private Long stadiumId;
 
     @NotNull(message = "Booking date is required")
-    @Future(message = "Booking date must be in the future")
+    @FutureOrPresent(message = "Booking date must be in the future or present")
     @Column(nullable = false)
     private LocalDate bookingDate;
 
@@ -48,6 +48,9 @@ public class Booking {
 
     @Column(nullable = false)
     private LocalDateTime updatedAt;
+
+    @Column
+    private LocalDateTime promotedAt;
 
     @PrePersist
     protected void onCreate() {
@@ -138,5 +141,13 @@ public class Booking {
 
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public LocalDateTime getPromotedAt() {
+        return promotedAt;
+    }
+
+    public void setPromotedAt(LocalDateTime promotedAt) {
+        this.promotedAt = promotedAt;
     }
 }
