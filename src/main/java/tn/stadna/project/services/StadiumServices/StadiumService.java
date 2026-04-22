@@ -1,4 +1,4 @@
-package tn.stadna.project.services.StadiumServices;
+package tn.stadna.project.services.stadiumServices;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
