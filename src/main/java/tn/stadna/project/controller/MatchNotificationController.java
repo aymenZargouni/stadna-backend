@@ -15,12 +15,12 @@ public class MatchNotificationController {
     
     private final MatchNotificationService matchNotificationService;
     
-    @GetMapping("/user/{userId}")
+    @GetMapping("/user-match/{userId}")
     public ResponseEntity<List<MatchNotification>> getUserMatchNotifications(@PathVariable Long userId) {
         return ResponseEntity.ok(matchNotificationService.getUserMatchNotifications(userId));
     }
     
-    @GetMapping("/user/{userId}/unread-count")
+    @GetMapping("/user-match/{userId}/unread-count")
     public ResponseEntity<Long> getUnreadCount(@PathVariable Long userId) {
         return ResponseEntity.ok(matchNotificationService.getUnreadCount(userId));
     }
@@ -31,7 +31,7 @@ public class MatchNotificationController {
         return ResponseEntity.ok().build();
     }
     
-    @PostMapping("/user/{userId}/read-all")
+    @PostMapping("/user-match/{userId}/read-all")
     public ResponseEntity<Void> markAllAsRead(@PathVariable Long userId) {
         matchNotificationService.markAllAsRead(userId);
         return ResponseEntity.ok().build();
