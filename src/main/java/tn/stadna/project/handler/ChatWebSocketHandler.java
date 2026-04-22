@@ -234,7 +234,7 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
     }
 
     // Push real-time notification to a specific user
-    public void sendNotification(Long userId, Object notification) {
+    public void sendMatchNotification(Long userId, Object notification) {
         Map<String, WebSocketSession> sessions = userSessions.get(userId);
         if (sessions != null) {
             String payload;

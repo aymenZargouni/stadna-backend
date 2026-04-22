@@ -5,10 +5,10 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import tn.stadna.project.entities.Match;
 import tn.stadna.project.entities.MatchParticipant;
-import tn.stadna.project.entities.NotificationType;
+import tn.stadna.project.entities.MatchNotificationType;
 import tn.stadna.project.repository.MatchParticipantRepository;
 import tn.stadna.project.repository.MatchRepository;
-import tn.stadna.project.services.NotificationService;
+import tn.stadna.project.services.MatchNotificationService;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -20,7 +20,7 @@ public class MatchReminderTask {
     
     private final MatchRepository matchRepository;
     private final MatchParticipantRepository matchParticipantRepository;
-    private final NotificationService notificationService;
+    private final MatchNotificationService matchNotificationService;
     private static final Logger logger = Logger.getLogger(MatchReminderTask.class.getName());
 
     // Run every minute
@@ -46,10 +46,10 @@ public class MatchReminderTask {
                 String content = "Reminder: Your match is starting in 1 hour!";
                 // Check if already notified to avoid duplicates (safeguard)
                 // This is a simple implementation; ideally, track 'reminderSent' state
-                notificationService.createNotification(
+                matchNotificationService.createMatchNotification(
                         participant.getUser().getId(),
                         content,
-                        NotificationType.MATCH_STARTING_SOON,
+                        MatchNotificationType.MATCH_STARTING_SOON,
                         match.getId()
                 );
             }

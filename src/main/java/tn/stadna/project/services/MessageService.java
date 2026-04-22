@@ -8,7 +8,7 @@ import tn.stadna.project.entities.Message.MessageType;
 import tn.stadna.project.entities.User;
 import tn.stadna.project.entities.Team;
 import tn.stadna.project.entities.Match;
-import tn.stadna.project.entities.NotificationType;
+import tn.stadna.project.entities.MatchNotificationType;
 import tn.stadna.project.repository.MessageRepository;
 import tn.stadna.project.repository.UserRepository;
 import tn.stadna.project.repository.TeamRepository;
@@ -29,7 +29,7 @@ public class MessageService {
     private final MatchRepository matchRepository;
     private final TeamMemberRepository teamMemberRepository;
     private final MatchParticipantRepository matchParticipantRepository;
-    private final NotificationService notificationService;
+    private final MatchNotificationService matchNotificationService;
     
     // Send text message to team
     @Transactional
@@ -57,10 +57,10 @@ public class MessageService {
         // Notify team members
         teamMemberRepository.findByTeamId(teamId).forEach(member -> {
             if (!member.getUser().getId().equals(senderId)) {
-                notificationService.createNotification(
+                matchNotificationService.createMatchNotification(
                     member.getUser().getId(),
                     "New message in team " + team.getName() + ": " + content,
-                    NotificationType.CHAT_MESSAGE,
+                    MatchNotificationType.CHAT_MESSAGE,
                     teamId
                 );
             }
@@ -89,10 +89,10 @@ public class MessageService {
         // Notify team members
         teamMemberRepository.findByTeamId(teamId).forEach(member -> {
             if (!member.getUser().getId().equals(senderId)) {
-                notificationService.createNotification(
+                matchNotificationService.createMatchNotification(
                     member.getUser().getId(),
                     "New audio message in team " + team.getName(),
-                    NotificationType.CHAT_MESSAGE,
+                    MatchNotificationType.CHAT_MESSAGE,
                     teamId
                 );
             }
@@ -127,10 +127,10 @@ public class MessageService {
         // Notify match participants
         matchParticipantRepository.findByMatchId(matchId).forEach(participant -> {
             if (!participant.getUser().getId().equals(senderId)) {
-                notificationService.createNotification(
+                matchNotificationService.createMatchNotification(
                     participant.getUser().getId(),
                     "New message in match chat: " + content,
-                    NotificationType.CHAT_MESSAGE,
+                    MatchNotificationType.CHAT_MESSAGE,
                     matchId
                 );
             }
@@ -165,10 +165,10 @@ public class MessageService {
         // Notify match participants
         matchParticipantRepository.findByMatchId(matchId).forEach(participant -> {
             if (!participant.getUser().getId().equals(senderId)) {
-                notificationService.createNotification(
+                matchNotificationService.createMatchNotification(
                     participant.getUser().getId(),
                     "New audio message in match chat",
-                    NotificationType.CHAT_MESSAGE,
+                    MatchNotificationType.CHAT_MESSAGE,
                     matchId
                 );
             }

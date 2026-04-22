@@ -7,11 +7,11 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "notifications")
+@Table(name = "match_notifications")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class Notification {
+public class MatchNotification {
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -27,7 +27,7 @@ public class Notification {
     
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private NotificationType type;
+    private MatchNotificationType type;
     
     @Column(name = "related_id")
     private Long relatedId; // e.g., matchId or teamId
