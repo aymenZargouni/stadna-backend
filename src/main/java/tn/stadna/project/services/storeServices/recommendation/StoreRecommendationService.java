@@ -19,8 +19,12 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -38,7 +42,7 @@ public class StoreRecommendationService {
         return result;
     }
 
-    public List<StoreRecommendationItemDto> recommendForUser(Long userId, List<Long> viewedIds, int limit) {
+    public List<StoreRecommendationItemDto> recommendForUser(Long userId, List<Long> viewedIds, int limit, String searchQuery) {
         int safeLimit = Math.max(1, limit);
 
         List<Order> orders = orderRepo.findByUserIdNonCart(String.valueOf(userId));
@@ -52,17 +56,36 @@ public class StoreRecommendationService {
                 .distinct()
                 .toList();
 
+        List<Long> normalizedViewed = (viewedIds == null ? List.<Long>of() : viewedIds).stream()
+                .filter(id -> id != null && id > 0)
+                .distinct()
+                .toList();
+
+        List<Long> cartProductIds = loadOpenCartProductIds(userId);
+
+        if (historyIds.isEmpty() && wishlistIds.isEmpty() && normalizedViewed.isEmpty() && cartProductIds.isEmpty()) {
+            log.info("Store recommendations skipped (cold user): userId={}", userId);
+            return List.of();
+        }
+
         List<Product> catalog = productRepo.findCatalogVisible();
         Map<Long, Product> productById = catalog.stream()
                 .filter(p -> p.getId() != null)
                 .collect(Collectors.toMap(Product::getId, p -> p, (a, b) -> a, LinkedHashMap::new));
 
+        // Ask ML for extra candidates: strict in-stock filtering used to drop most rows, leaving the same 1–2 SKUs.
+        int mlTopN = Math.min(64, Math.max(safeLimit * 6, safeLimit));
+
+        String search = searchQuery == null ? "" : searchQuery.trim();
+
         MlRecommendRequest request = new MlRecommendRequest(
                 userId,
                 historyIds,
                 wishlistIds,
-                viewedIds == null ? List.of() : viewedIds,
-                safeLimit,
+                normalizedViewed,
+                cartProductIds,
+                mlTopN,
+                search.isEmpty() ? null : search,
                 toCatalogPayload(catalog)
         );
 
@@ -71,15 +94,16 @@ public class StoreRecommendationService {
             List<StoreRecommendationItemDto> items = mapMlResponse(response, productById, boughtIds, safeLimit);
             if (!items.isEmpty()) {
                 log.info("ML recommendations generated for user={} items={}", userId, items.size());
-                return items;
+                return spreadScoresIfTied(items);
             }
+            log.warn("ML returned no mappable in-catalog items for user={} (check stock flags vs catalog)", userId);
         } catch (Exception ex) {
             log.warn("ML recommendation service failed for user={} fallback=popular error={}", userId, ex.toString());
         }
 
-        List<StoreRecommendationItemDto> fallback = buildPopularFallback(boughtIds, productById, safeLimit);
+        List<StoreRecommendationItemDto> fallback = buildPopularFallback(boughtIds, productById, safeLimit, search);
         log.info("Fallback recommendations generated for user={} items={}", userId, fallback.size());
-        return fallback;
+        return spreadScoresIfTied(fallback);
     }
 
     private static Set<Long> extractBoughtProductIds(List<Order> orders) {
@@ -95,14 +119,38 @@ public class StoreRecommendationService {
         return ids;
     }
 
+    private List<Long> loadOpenCartProductIds(Long userId) {
+        Optional<Order> head = orderRepo.findFirstByUserIdAndStatusOrderByIdDesc(String.valueOf(userId), Order.Status.CART);
+        if (head.isEmpty()) {
+            return List.of();
+        }
+        return orderRepo.findByIdWithItems(head.get().getId())
+                .map(StoreRecommendationService::distinctProductIdsFromOrder)
+                .orElse(List.of());
+    }
+
+    private static List<Long> distinctProductIdsFromOrder(Order order) {
+        if (order.getOrderItems() == null) {
+            return List.of();
+        }
+        return order.getOrderItems().stream()
+                .map(OrderItem::getProduct)
+                .filter(Objects::nonNull)
+                .map(Product::getId)
+                .filter(id -> id != null && id > 0)
+                .distinct()
+                .toList();
+    }
+
     private List<MlRecommendRequest.MlCatalogProduct> toCatalogPayload(List<Product> catalog) {
         return catalog.stream()
                 .filter(p -> p.getId() != null)
                 .map(p -> new MlRecommendRequest.MlCatalogProduct(
                         p.getId(),
+                        p.getName() != null ? p.getName() : "",
                         p.getCategory() != null ? p.getCategory().getName() : "unknown",
                         p.getPrice(),
-                        p.getDescription()
+                        p.getDescription() != null ? p.getDescription() : ""
                 ))
                 .toList();
     }
@@ -124,7 +172,7 @@ public class StoreRecommendationService {
                 continue;
             }
             Product product = productById.get(pid);
-            if (product == null || !isInStock(product)) {
+            if (product == null || !isEligibleForRecommendationStrip(product)) {
                 continue;
             }
             seen.add(pid);
@@ -141,10 +189,36 @@ public class StoreRecommendationService {
         return out;
     }
 
+    private static boolean productMatchesActiveSearch(Product p, String searchQuery) {
+        if (searchQuery == null || searchQuery.isBlank()) {
+            return true;
+        }
+        String blob = ((p.getName() != null ? p.getName() : "") + " "
+                        + (p.getCategory() != null && p.getCategory().getName() != null ? p.getCategory().getName() : "")
+                        + " " + (p.getDescription() != null ? p.getDescription() : ""))
+                .toLowerCase(Locale.ROOT)
+                .replaceAll("[^a-z0-9]+", " ")
+                .trim();
+        if (blob.isEmpty()) {
+            return false;
+        }
+        for (String raw : searchQuery.toLowerCase(Locale.ROOT).split("[^a-z0-9]+")) {
+            if (raw.length() < 2) {
+                continue;
+            }
+            Pattern pat = Pattern.compile("\\b" + Pattern.quote(raw) + "\\b", Pattern.CASE_INSENSITIVE);
+            if (!pat.matcher(blob).find()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     private List<StoreRecommendationItemDto> buildPopularFallback(
             Set<Long> boughtIds,
             Map<Long, Product> productById,
-            int limit
+            int limit,
+            String searchQuery
     ) {
         Map<Long, Double> popularity = new LinkedHashMap<>();
         for (Order order : orderRepo.findAllWithItems()) {
@@ -165,7 +239,8 @@ public class StoreRecommendationService {
         return popularity.entrySet().stream()
                 .filter(e -> !boughtIds.contains(e.getKey()))
                 .filter(e -> productById.containsKey(e.getKey()))
-                .filter(e -> isInStock(productById.get(e.getKey())))
+                .filter(e -> isEligibleForRecommendationStrip(productById.get(e.getKey())))
+                .filter(e -> productMatchesActiveSearch(productById.get(e.getKey()), searchQuery))
                 .sorted(Map.Entry.<Long, Double>comparingByValue(Comparator.reverseOrder()))
                 .limit(limit)
                 .map(e -> new StoreRecommendationItemDto(
@@ -177,11 +252,42 @@ public class StoreRecommendationService {
                 .toList();
     }
 
-    private boolean isInStock(Product p) {
-        if (p == null || !p.isAvailable()) {
-            return false;
+    /**
+     * Catalog already limits to {@code available=true}. For recommendations we still show
+     * low / zero stock so personalization is not reduced to the same two in-stock SKUs after ML ranking.
+     * Purchase eligibility stays enforced on product pages and add-to-cart.
+     */
+    private static boolean isEligibleForRecommendationStrip(Product p) {
+        return p != null && p.isAvailable();
+    }
+
+    /**
+     * When popularity or ML scores tie within a small epsilon, the UI rounds both to the same percent.
+     * Spread scores by rank while preserving list order from the model / fallback.
+     */
+    private static List<StoreRecommendationItemDto> spreadScoresIfTied(List<StoreRecommendationItemDto> items) {
+        if (items.size() < 2) {
+            return items;
         }
-        Integer qty = p.getNbInStore();
-        return qty != null && qty > 0;
+        final double eps = 0.012;
+        double first = items.get(0).relevanceScore() == null ? 0.0 : items.get(0).relevanceScore();
+        boolean tied = items.stream()
+                .allMatch(x -> Math.abs((x.relevanceScore() == null ? 0.0 : x.relevanceScore()) - first) < eps);
+        if (!tied) {
+            return items;
+        }
+        int n = items.size();
+        List<StoreRecommendationItemDto> out = new ArrayList<>(n);
+        for (int i = 0; i < n; i++) {
+            StoreRecommendationItemDto it = items.get(i);
+            double spread = Math.max(0.06, 1.0 - (i * 0.88 / Math.max(n - 1, 1)));
+            out.add(new StoreRecommendationItemDto(
+                    it.productId(),
+                    spread,
+                    it.source(),
+                    it.product()
+            ));
+        }
+        return out;
     }
 }

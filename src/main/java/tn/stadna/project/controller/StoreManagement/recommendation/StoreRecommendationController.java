@@ -21,7 +21,7 @@ public class StoreRecommendationController {
     private final StoreRecommendationService recommendationService;
     private final UserRepository userRepository;
 
-    public record RecommendationQuery(List<Long> viewed, Integer limit) {
+    public record RecommendationQuery(List<Long> viewed, Integer limit, String search) {
     }
 
     @PostMapping("/{userId}")
@@ -33,7 +33,8 @@ public class StoreRecommendationController {
         enforceOwnerOrAdmin(userId, auth);
         List<Long> viewed = query == null || query.viewed() == null ? List.of() : query.viewed();
         int limit = query == null || query.limit() == null ? 8 : query.limit();
-        return recommendationService.recommendForUser(userId, viewed, limit);
+        String search = query == null || query.search() == null ? "" : query.search().trim();
+        return recommendationService.recommendForUser(userId, viewed, limit, search);
     }
 
     @PostMapping("/train")
