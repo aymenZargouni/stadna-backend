@@ -544,10 +544,16 @@ public class TeamService {
         }).toList();
     }
 
+    // =========================================================
+    //  SMART CALENDAR — MÉTHODE CORRIGÉE
+    //  Remplacer l'ancienne getWeeklyCalendar() par celle-ci
+    // =========================================================
+
     public Map<String, Object> getWeeklyCalendar() {
         LocalDateTime now     = LocalDateTime.now();
         LocalDateTime weekEnd = now.plusDays(7);
 
+        // ── Matchs des 7 prochains jours ────────────────────────────
         List<Match> upcoming = matchRepo.findAll().stream()
                 .filter(m -> m.getMatchDate() != null
                         && m.getMatchDate().isAfter(now)
@@ -555,7 +561,9 @@ public class TeamService {
                 .sorted(Comparator.comparing(Match::getMatchDate))
                 .toList();
 
+        // ── Grouper par jour ─────────────────────────────────────────
         Map<LocalDate, List<Map<String, Object>>> byDay = new LinkedHashMap<>();
+
         for (Match m : upcoming) {
             LocalDate day = m.getMatchDate().toLocalDate();
             byDay.computeIfAbsent(day, k -> new ArrayList<>());
@@ -582,31 +590,52 @@ public class TeamService {
             }).toList();
 
             event.put("teams", teamsInfo);
+
             long readyCount = teamsInfo.stream()
                     .filter(t -> Boolean.TRUE.equals(t.get("isReady"))).count();
-            event.put("allReady",        readyCount == linked.size() && !linked.isEmpty());
+            event.put("allReady",         readyCount == linked.size() && !linked.isEmpty());
             event.put("matchOpportunity", readyCount >= 2);
             byDay.get(day).add(event);
         }
 
         Map<String, Integer> heatmap = new LinkedHashMap<>();
+
+        // Nombre total d'utilisateurs enregistrés dans le système
+        long totalUsers = userRepo.findAll().size();
+
         for (int i = 0; i < 7; i++) {
             LocalDate day = now.toLocalDate().plusDays(i);
-            long busyCount = memberRepo.findAll().stream()
+
+            // Users occupés CE jour = membres actifs d'une équipe
+            // dont le match est prévu CE jour précis
+            long busyOnDay = memberRepo.findAll().stream()
                     .filter(m -> Boolean.TRUE.equals(m.getIsActive()))
                     .filter(m -> m.getTeamId() != null)
                     .filter(m -> {
+                        // Équipe du membre
                         Team t = repo.findById(m.getTeamId()).orElse(null);
                         if (t == null || t.getMatchId() == null) return false;
+
+                        // Match lié à l'équipe
                         Match mx = matchRepo.findById(t.getMatchId()).orElse(null);
                         if (mx == null || mx.getMatchDate() == null) return false;
-                        return mx.getMatchDate().toLocalDate().equals(day);
-                    })
-                    .map(TeamMember::getUserId).distinct().count();
 
-            long total = memberRepo.findAll().stream()
-                    .map(TeamMember::getUserId).distinct().count();
-            heatmap.put(day.toString(), (int)(total - busyCount));
+                        // Le match est-il CE jour ?
+                        boolean sameDay = mx.getMatchDate().toLocalDate().equals(day);
+
+                        // Le match est-il encore à venir ou en cours ?
+                        boolean relevant = mx.getStatus() == Match.MatchStatus.SCHEDULED
+                                || mx.getStatus() == Match.MatchStatus.PLAYED;
+
+                        return sameDay && relevant;
+                    })
+                    .map(TeamMember::getUserId)
+                    .distinct()
+                    .count();
+
+            // Joueurs libres ce jour = total - occupés
+            int freeCount = (int)(totalUsers - busyOnDay);
+            heatmap.put(day.toString(), Math.max(0, freeCount));
         }
 
         Map<String, Object> result = new HashMap<>();
@@ -618,6 +647,7 @@ public class TeamService {
         }).toList());
         result.put("heatmap",       heatmap);
         result.put("totalUpcoming", upcoming.size());
+        result.put("totalUsers",    totalUsers); // info utile pour le frontend
         return result;
     }
 

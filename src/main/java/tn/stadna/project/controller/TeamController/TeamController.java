@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import tn.stadna.project.entities.*;
 import tn.stadna.project.repository.MatchParticipantRepository;
 import tn.stadna.project.repository.UserRepository;
+import tn.stadna.project.services.TeamService.TeamMLRecommendService;
 import tn.stadna.project.services.TeamService.TeamMLService;
 import tn.stadna.project.services.TeamService.TeamService;
 
@@ -21,15 +22,19 @@ public class TeamController {
     private final UserRepository             userRepository;
     private final TeamMLService              teamMLService;
     private final MatchParticipantRepository participantRepo;
+    private final TeamMLRecommendService mlService;
 
     public TeamController(TeamService service,
                           UserRepository userRepository,
                           TeamMLService teamMLService,
-                          MatchParticipantRepository participantRepo) {
+                          MatchParticipantRepository participantRepo,
+                          TeamMLRecommendService mlService) {
         this.service         = service;
         this.userRepository  = userRepository;
         this.teamMLService   = teamMLService;
         this.participantRepo = participantRepo;
+        this.mlService = mlService;
+
     }
 
     // =========================================================
@@ -219,30 +224,16 @@ public class TeamController {
     }
 
     // =========================================================
-    //  HISTORIQUE — CORRECTIONS DES 2 ENDPOINTS MANQUANTS
-    //
-    //  PROBLÈME RÉSOLU :
-    //  - GET /api/teams/{id}/history         → existe dans service ✅
-    //  - GET /api/teams/history/user/{userId} → MANQUAIT → ajouté ici ✅
+    //  HISTORIQUE
     // =========================================================
 
-    /**
-     * GET /api/teams/{id}/history
-     * Retourne l'historique des matchs joués par une équipe.
-     */
     @GetMapping("/{id}/history")
     public ResponseEntity<List<Map<String, Object>>> getTeamHistory(
             @PathVariable Long id) {
         return ResponseEntity.ok(service.getTeamHistory(id));
     }
 
-    /**
-     * GET /api/teams/history/user/{userId}
-     *
-     * ENDPOINT QUI MANQUAIT — causait le 404.
-     * Retourne l'historique de tous les matchs joués par un utilisateur
-     * (via MatchParticipant).
-     */
+
     @GetMapping("/history/user/{userId}")
     public ResponseEntity<List<Map<String, Object>>> getUserHistory(
             @PathVariable Long userId) {
@@ -275,6 +266,10 @@ public class TeamController {
         }).collect(Collectors.toList());
 
         return ResponseEntity.ok(result);
+    }
+    @GetMapping("/{id}/ml-recommend")
+    public ResponseEntity<Map<String, Object>> mlRecommend(@PathVariable Long id) {
+        return ResponseEntity.ok(mlService.recommendPlayersForTeam(id));
     }
 
     // =========================================================

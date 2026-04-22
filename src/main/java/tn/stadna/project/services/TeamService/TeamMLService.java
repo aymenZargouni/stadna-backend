@@ -10,15 +10,6 @@ import org.springframework.http.MediaType;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * TeamMLService — Appelle Flask app.py pour prédire la force de l'équipe.
- *
- * Modèle : RandomForest ré-entraîné sur équipes avec 3–30 matchs (STADNA-calibré)
- * Classes : 0=Weak, 1=Medium, 2=Strong
- *
- * Features envoyées (ordre exact de app.py) :
- *   matches, wins, draws, losses, goals_for, goals_against, goal_diff
- */
 @Service
 public class TeamMLService {
 

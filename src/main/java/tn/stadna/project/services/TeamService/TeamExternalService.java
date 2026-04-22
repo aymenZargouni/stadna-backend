@@ -35,7 +35,7 @@ public class TeamExternalService {
     }
 
     // =========================================================
-    //  1. LOGO — DiceBear (URL construite localement, 0 appel réseau)
+    //  1. LOGO — DiceBear (
     // =========================================================
 
     public Map<String, Object> getTeamLogo(Long teamId) {
@@ -54,7 +54,7 @@ public class TeamExternalService {
     }
 
     // =========================================================
-    //  2. MOTIVATION — ZenQuotes (GET, sans clé)
+    //  2. MOTIVATION — ZenQuotes
     // =========================================================
 
     public Map<String, Object> getTeamMotivation(Long teamId) {
@@ -99,7 +99,7 @@ public class TeamExternalService {
     }
 
     // =========================================================
-    //  3. AI DESCRIPTION — HuggingFace gpt2 (POST, sans clé)
+    //  3. AI DESCRIPTION — HuggingFace gpt2
     // =========================================================
 
     public Map<String, Object> generateTeamDescription(Long teamId) {
@@ -144,7 +144,6 @@ public class TeamExternalService {
             if (resp.getStatusCode().is2xxSuccessful() && resp.getBody() != null) {
                 List<?> list = mapper.readValue(resp.getBody(), List.class);
                 if (!list.isEmpty()) {
-                    // ✅ FIX : utiliser .get() au lieu de .getOrDefault() sur Map<?,?>
                     Object itemObj = list.get(0);
                     if (itemObj instanceof Map<?, ?> item) {
                         Object genObj = item.get("generated_text");
@@ -181,7 +180,7 @@ public class TeamExternalService {
     }
 
     // =========================================================
-    //  4. MEMBER AVATARS — DiceBear (URL construite, 0 appel réseau)
+    //  4. MEMBER AVATARS — DiceBear
     // =========================================================
 
     public List<Map<String, Object>> getMemberAvatars(Long teamId) {
@@ -214,7 +213,7 @@ public class TeamExternalService {
     }
 
     // =========================================================
-    //  5. WEATHER — wttr.in (GET JSON, sans clé)
+    //  5. WEATHER — wttr.in
     // =========================================================
 
     public Map<String, Object> getTeamWeather(Long teamId) {

@@ -18,5 +18,6 @@ public interface TeamRankingRepository extends JpaRepository<TeamRanking, Long> 
     Optional<TeamRanking> findByTeamIdAndSeason(Long teamId, Integer season);
 
     List<TeamRanking> findAllByOrderByPointsDesc();
+    List<TeamRanking> findByTeamId(Long teamId);
 
 }
