@@ -16,10 +16,9 @@ public class TeamRankingController {
     public TeamRankingController(TeamRankingService service) {
         this.service = service;
     }
-
     @PostMapping
-    public TeamRanking create(@Valid @RequestBody TeamRanking ranking) {
-        return service.create(ranking);
+    public TeamRanking create(@RequestBody TeamRanking r) {
+        return service.create(r);
     }
 
     @GetMapping

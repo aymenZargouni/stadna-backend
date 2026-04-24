@@ -1,5 +1,6 @@
 package tn.stadna.project.entities;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
@@ -37,6 +38,27 @@ public class Team {
     // ===== DATE =====
     @Column(name = "creation_date", nullable = false)
     private LocalDateTime creationDate;
+    @Builder.Default
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private TeamStatus status = TeamStatus.ACTIVE;
+
+    @Column(name = "match_id")
+    private Long matchId;
+
+    @Builder.Default
+    @Column(name = "max_members", nullable = false)
+    private Integer maxMembers = 7;
+    @Column(name = "latitude")
+    private Double latitude;
+
+    @Column(name = "longitude")
+    private Double longitude;
+
+    // L'enum (à mettre à la fin de la classe Team ou dans un fichier séparé)
+    public enum TeamStatus {
+        ACTIVE, IN_MATCH, CLOSED,BUILDING
+    }
 
     // ===== CAPTAIN FK =====
     @NotNull(message = "Captain is required")
@@ -44,13 +66,9 @@ public class Team {
     private Long captainId;
 
     // ===== JOINTEUR USER =====
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(
-            name = "captain_id",
-            insertable = false,
-            updatable = false
-    )
-    @JsonIgnore
+    @JsonIgnoreProperties({"password"})
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "captain_id", insertable = false, updatable = false)
     private User captain;
 
     // ===== TEAM MEMBERS =====
@@ -61,6 +79,10 @@ public class Team {
     // ===== TEAM RANKINGS =====
     @OneToMany(mappedBy = "team", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<TeamRanking> rankings;
+
+
+
+
 
     // ===== AUTO DATE =====
     @PrePersist

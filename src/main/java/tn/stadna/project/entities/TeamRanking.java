@@ -1,5 +1,6 @@
 package tn.stadna.project.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
@@ -28,7 +29,8 @@ public class TeamRanking {
     @Column(name = "team_id", nullable = false)
     private Long teamId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JsonIgnore
     @JoinColumn(name = "team_id", insertable = false, updatable = false)
     private Team team;
 

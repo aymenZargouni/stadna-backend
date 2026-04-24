@@ -57,10 +57,8 @@ public class TeamMember {
     private Position position;
 
     // ===== PRICE =====
-    @NotNull(message = "Price is required")
-    @DecimalMin(value = "0.0", inclusive = true, message = "Price must be >= 0")
     @Column(nullable = false)
-    private BigDecimal price;
+    private double price = 5.0;
 
     // ===== STATUS =====
     @Builder.Default
@@ -73,11 +71,7 @@ public class TeamMember {
     @PrePersist
     void onCreate() {
         this.joinDate = LocalDateTime.now();
-
-        if (this.price == null) {
-            this.price = BigDecimal.valueOf(5);
-        }
-
+        this.price = 5;
         if (this.isActive == null) {
             this.isActive = true;
         }
