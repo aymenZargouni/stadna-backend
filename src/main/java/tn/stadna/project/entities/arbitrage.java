@@ -20,7 +20,22 @@ public class arbitrage {
 
     @Column(nullable = false, length = 20)
     private String status;
+    @Column(nullable = false)
+    private boolean signed = false;
 
+    @Column(columnDefinition = "TEXT")
+    private String signatureBase64;
+
+    @Column(length = 100)
+    private String email; // pour envoyer le PDF signé
+
+    // Getters & Setters
+    public boolean isSigned() { return signed; }
+    public void setSigned(boolean signed) { this.signed = signed; }
+    public String getSignatureBase64() { return signatureBase64; }
+    public void setSignatureBase64(String signatureBase64) { this.signatureBase64 = signatureBase64; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
     // Getters & Setters
 
     public Long getId() {

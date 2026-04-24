@@ -1,9 +1,9 @@
 package tn.stadna.project.services.sponsorservice;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
-import tn.stadna.project.entities.sponsor;
 import tn.stadna.project.entities.sponsor;
 import tn.stadna.project.repository.SponsorRepository;
 
@@ -13,6 +13,9 @@ import java.util.List;
 public class sponsorserv {
 
     private final SponsorRepository sponsorRepository;
+
+    @Autowired
+    private EmailService emailService;
 
     public sponsorserv(SponsorRepository sponsorRepository) {
         this.sponsorRepository = sponsorRepository;
@@ -26,6 +29,7 @@ public class sponsorserv {
         return sponsorRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Sponsor not found"));
     }
+
     public sponsor create(sponsor sponsor) {
         validate(sponsor);
 
@@ -36,7 +40,12 @@ public class sponsorserv {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Phone already exists");
         }
 
-        return sponsorRepository.save(sponsor);
+        sponsor saved = sponsorRepository.save(sponsor);
+
+        // Trigger : envoi automatique du contrat par email
+        emailService.envoyerContratSponsoring(saved);
+
+        return saved;
     }
 
     public sponsor update(Long id, sponsor payload) {
@@ -49,14 +58,12 @@ public class sponsorserv {
         existing.setContactEmail(payload.getContactEmail());
         existing.setPhone(payload.getPhone());
 
-        // Vérification unicité email
         sponsorRepository.findByContactEmail(payload.getContactEmail())
                 .filter(s -> !s.getId().equals(id))
                 .ifPresent(s -> {
                     throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Email already exists");
                 });
 
-        // Vérification unicité phone
         sponsorRepository.findByPhone(payload.getPhone())
                 .filter(s -> !s.getId().equals(id))
                 .ifPresent(s -> {
