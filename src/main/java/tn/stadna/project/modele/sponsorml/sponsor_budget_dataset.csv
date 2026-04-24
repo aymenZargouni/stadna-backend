@@ -1,0 +1,995 @@
+company_name,sector,capital,market_size,event_type,budget
+Office Sousse Services,énergie,19.6,small,MATCH,24071.31
+Industries Tunis Elite,leasing,349.2,large,TOURNOI,337578.69
+Industries Tunis Plus,leasing,110.6,medium,MATCH,93461.15
+Ste Tunis Pro,assurance,428.7,large,MATCH,259980.05
+Nouvelair Tunisie,transport aérien,280,large,MATCH,164136.38
+COMAR,assurance,105,medium,TOURNOI,56170.28
+SARL Bizerte Elite,commerce,32.3,small,MATCH,21328.97
+Ste Ariana Avancée,construction,13.6,small,TOURNOI,20001.67
+Office Ariana de l'Ouest,construction,41.4,small,TOURNOI,19562.49
+Entreprise Bizerte Nationale,textile,5.6,small,MATCH,12190.3
+SARL Ariana Plus,tourisme,61.1,medium,TOURNOI,139023.55
+Office Medenine Pro,textile,42.6,small,TOURNOI,34382.67
+Compagnie Medenine Elite,commerce,68.9,medium,MATCH,62437.8
+Agence Kairouan Internationale,technologie,13.1,small,MATCH,7229.08
+Ste Sfax Premium,banque,797.7,large,MATCH,572286.94
+Office Kairouan du Nord,industrie,148.7,medium,TOURNOI,106035.77
+Entreprise Kairouan de l'Est,transport,145.8,medium,MATCH,120930.09
+Groupe Bizerte de l'Ouest,pharmacie,53.9,medium,MATCH,24134.77
+Ste Kairouan du Nord,leasing,379.2,large,MATCH,167024.66
+Groupe Gabes de l'Est,industrie,32.4,small,MATCH,13828.58
+Compagnie Gabes Internationale,industrie,49.8,small,MATCH,15299.46
+Ste Ariana Elite,transport,17.0,small,MATCH,10966.04
+SARL Medenine Pro,pharmacie,46.2,small,MATCH,17711.92
+SARL Gafsa Nationale,construction,228.7,large,TOURNOI,258684.92
+SARL Medenine Premium,transport,48.1,small,MATCH,30543.76
+Agence Sfax Avancée,industrie,31.1,small,MATCH,15131.99
+Ciments Enfidha,construction,137,large,TOURNOI,399754.48
+ETAP,pétrole,601,large,TOURNOI,603596.51
+Société Tunisienne Gafsa de l'Ouest,banque,5.9,small,MATCH,27604.82
+Compagnie Tunis du Nord,tourisme,42.6,small,TOURNOI,32573.04
+Délice Danone,produits laitiers,132,large,MATCH,215318.51
+Groupe Bizerte Express,agroalimentaire,12.8,small,TOURNOI,9007.96
+Ste Monastir Premium,pharmacie,183.8,medium,TOURNOI,173539.32
+Société Tunisienne Medenine Moderne,tourisme,543.0,large,MATCH,250904.4
+Al Baraka Bank,banque,90,medium,MATCH,83627.07
+Entreprise Tunis Internationale,transport,43.9,small,MATCH,14977.71
+Monoprix Tunisie,commerce,220,large,TOURNOI,261609.05
+Société Tunisienne Kairouan Services,télécommunications,124.5,medium,MATCH,100259.37
+Office Ariana de l'Ouest,construction,41.4,small,MATCH,12667.78
+Cedria,agroalimentaire,49,small,MATCH,19264.04
+Groupe Gafsa de l'Est,banque,192.4,medium,MATCH,113900.11
+Ste Monastir de l'Ouest,technologie,16.6,small,TOURNOI,22109.99
+Office Medenine Internationale,transport,31.5,small,MATCH,34049.31
+Agence Kairouan du Nord,assurance,54.3,medium,MATCH,51168.63
+Société Tunisienne Medenine Nationale,énergie,8.1,small,MATCH,10759.71
+Compagnie Ariana de l'Ouest,agroalimentaire,281.4,large,MATCH,122016.21
+Office Ben Arous Premium,banque,11.5,small,MATCH,26447.06
+Établissements Tunis Premium,tourisme,54.1,medium,MATCH,50451.09
+ONAS,services,113,large,TOURNOI,409156.71
+Total Tunisie,pétrole,390,large,TOURNOI,573288.75
+Agence Gafsa Moderne,transport,96.3,medium,TOURNOI,55318.19
+Ste Gabes de l'Est,pharmacie,777.3,large,MATCH,281966.15
+Compagnie Tunis Avancée,télécommunications,12.4,small,TOURNOI,22067.87
+SNDP,pétrole,913,large,MATCH,442845.03
+Office Monastir Avancée,énergie,30.3,small,TOURNOI,17488.3
+Groupe Ben Arous de l'Ouest,pharmacie,26.8,small,MATCH,5967.66
+Compagnie Gabes Express,transport,23.4,small,TOURNOI,17114.25
+Entreprise Medenine de l'Ouest,industrie,45.7,small,MATCH,32940.1
+Industries Monastir Avancée,agroalimentaire,586.9,large,MATCH,284572.56
+Société Tunisienne Bizerte Pro,textile,28.4,small,MATCH,12780.89
+Karthago Airlines,transport aérien,107,medium,MATCH,83923.55
+Agence Nabeul de l'Ouest,assurance,11.0,small,TOURNOI,37902.93
+Ste Ben Arous du Sud,banque,19.5,small,MATCH,28419.91
+Agence Kairouan Services,immobilier,10.6,small,MATCH,14593.56
+SARL Medenine Premium,transport,48.1,small,TOURNOI,23166.26
+Compagnie Nabeul Centrale,télécommunications,48.0,small,TOURNOI,57142.39
+Office Gafsa Premium,textile,21.8,small,MATCH,9952.16
+Ste Sousse de l'Ouest,transport,102.5,medium,TOURNOI,73678.46
+Groupe Gafsa Plus,télécommunications,33.2,small,MATCH,21915.06
+Établissements Gabes Express,tourisme,39.8,small,TOURNOI,16093.26
+Établissements Tunis de l'Est,commerce,29.0,small,MATCH,11973.39
+Groupe Gafsa Elite,industrie,459.6,large,MATCH,286260.43
+Agence Ariana Centrale,construction,199.8,medium,MATCH,83350.28
+SOTUBI,agroalimentaire,90,medium,TOURNOI,175226.06
+Ste Gabes Elite,énergie,173.8,medium,TOURNOI,165004.47
+Office Medenine Centrale,pharmacie,48.4,small,MATCH,21309.72
+Ste Gafsa Pro,technologie,13.2,small,MATCH,8252.24
+Entreprise Gabes de l'Est,assurance,63.6,medium,MATCH,88662.24
+Agence Kairouan du Sud,transport,9.4,small,MATCH,9406.12
+Groupe Sousse Avancée,construction,5.1,small,TOURNOI,32260.09
+ONAS,services,113,large,MATCH,233982.08
+Carthago Ceramic,construction,50,small,MATCH,17610.12
+Agence Ben Arous de l'Ouest,construction,84.9,medium,TOURNOI,61387.46
+COFAT,automobile,58,small,MATCH,17474.59
+Office Gabes Centrale,assurance,92.4,medium,MATCH,45675.31
+Office Gafsa Premium,textile,21.8,small,TOURNOI,21850.21
+Ste Gabes du Nord,télécommunications,197.2,medium,TOURNOI,221726.3
+Tunisie Sidérurgie,sidérurgie,172,large,TOURNOI,288006.36
+SARL Ariana Moderne,tourisme,47.5,small,MATCH,15683.1
+Industries Medenine Premium,télécommunications,364.7,large,TOURNOI,555021.75
+Office Bizerte Express,énergie,103.1,medium,TOURNOI,178259.77
+Office Ben Arous Pro,textile,9.9,small,MATCH,7282.46
+SARL Tunis Express,leasing,14.8,small,MATCH,9796.26
+SARL Sfax Pro,leasing,20.0,small,TOURNOI,25102.12
+BH Assurance,assurance,65,small,TOURNOI,20897.5
+Agence Ariana Moderne,immobilier,15.4,small,MATCH,5732.54
+Agence Ben Arous de l'Ouest,construction,84.9,medium,MATCH,36855.97
+Industries Nabeul de l'Ouest,banque,47.8,small,TOURNOI,42930.09
+Société Tunisienne Gafsa Pro,agroalimentaire,15.0,small,MATCH,12030.7
+Ste Sfax Premium,banque,797.7,large,TOURNOI,555955.3
+Établissements Gabes Centrale,textile,120.5,medium,MATCH,92363.75
+Industries Ben Arous Moderne,industrie,132.7,medium,TOURNOI,108913.83
+AFH,immobilier,92,medium,TOURNOI,105612.88
+Société Tunisienne Medenine Express,textile,91.2,medium,MATCH,39428.8
+Agence Kairouan du Nord,assurance,54.3,medium,TOURNOI,126493.84
+Agence Gafsa Express,tourisme,8.7,small,TOURNOI,36973.49
+Société Tunisienne Medenine Services,télécommunications,450.7,large,TOURNOI,659169.58
+SARL Kairouan du Nord,technologie,181.1,medium,TOURNOI,113799.09
+Office Kairouan Internationale,construction,24.9,small,MATCH,20672.76
+Office Sfax Internationale,textile,99.3,medium,MATCH,50364.7
+STIR,pétrole,1753,large,TOURNOI,999321.66
+Établissements Bizerte Moderne,technologie,43.9,small,MATCH,14861.65
+Groupe Gafsa Moderne,pharmacie,275.7,large,TOURNOI,407534.09
+Compagnie Bizerte Nationale,construction,29.9,small,TOURNOI,18772.31
+Établissements Tunis Internationale,commerce,123.5,medium,TOURNOI,72322.84
+Établissements Ariana Pro,textile,797.3,large,TOURNOI,497964.59
+SARL Monastir Pro,construction,588.8,large,TOURNOI,365651.51
+CPG Gafsa,mines,240,large,TOURNOI,399042.45
+Groupe Ariana Elite,immobilier,117.3,medium,MATCH,83787.37
+Hannibal Lease,leasing,55,small,TOURNOI,37384.5
+Agence Kairouan Internationale,technologie,13.1,small,TOURNOI,31728.8
+AETEC,technologie,45,small,TOURNOI,37187.29
+Compagnie Ben Arous Elite,assurance,15.2,small,TOURNOI,49544.1
+OCT,commerce,216,large,TOURNOI,520719.09
+STAR Assurance,assurance,140,medium,MATCH,120190.93
+Compagnie Kairouan Express,assurance,65.0,medium,TOURNOI,157460.76
+Agence Bizerte Moderne,assurance,193.7,medium,TOURNOI,132982.18
+Entreprise Gafsa Pro,industrie,124.2,medium,TOURNOI,97895.01
+Industries Bizerte Services,banque,37.2,small,TOURNOI,33081.64
+Industries Ben Arous Plus,énergie,20.9,small,TOURNOI,37711.35
+Agence Gabes Internationale,télécommunications,43.9,small,MATCH,40333.6
+Office Ben Arous Elite,énergie,532.5,large,TOURNOI,416586.13
+SNCFT,transport ferroviaire,136,large,TOURNOI,510720.72
+GlobalNet,internet,65,small,TOURNOI,32355.06
+Industries Kairouan de l'Est,immobilier,29.6,small,MATCH,18476.96
+Compagnie Bizerte Plus,agroalimentaire,24.1,small,MATCH,13909.46
+Electrostar,électronique,49,small,TOURNOI,14960.01
+SOTETEL,télécommunications,85,medium,MATCH,109242.15
+Industries Nabeul Services,technologie,16.0,small,MATCH,21163.48
+Industries Sousse Services,télécommunications,96.9,medium,MATCH,102367.82
+Industries Gafsa Plus,télécommunications,7.9,small,MATCH,27399.42
+Ciments Enfidha,construction,137,large,MATCH,181790.43
+Industries Kairouan Express,technologie,160.1,medium,TOURNOI,166647.32
+SARL Tunis du Sud,assurance,196.6,medium,MATCH,80997.46
+Établissements Sousse Pro,construction,14.6,small,MATCH,15120.61
+Office Medenine Elite,textile,46.1,small,MATCH,19777.6
+Agence Sousse Nationale,commerce,29.7,small,TOURNOI,19296.91
+Compagnie Kairouan du Sud,commerce,125.0,medium,TOURNOI,72717.92
+Tunisie Telecom,télécommunications,1658,large,TOURNOI,651297.61
+Industries Sfax Express,télécommunications,130.0,medium,TOURNOI,111916.83
+SARL Kairouan du Nord,technologie,181.1,medium,MATCH,67382.64
+Office Medenine du Sud,agroalimentaire,54.8,medium,TOURNOI,149086.14
+Agence Monastir de l'Ouest,tourisme,145.3,medium,MATCH,93301.46
+SARL Gafsa du Sud,construction,719.9,large,TOURNOI,254681.43
+SARL Nabeul Nationale,industrie,27.8,small,TOURNOI,22332.61
+SARL Gabes Elite,industrie,723.3,large,MATCH,246856.85
+Société Tunisienne Ben Arous Avancée,commerce,43.2,small,TOURNOI,30058.77
+Compagnie Bizerte Centrale,télécommunications,346.3,large,TOURNOI,569966.19
+Établissements Tunis Express,agroalimentaire,5.2,small,MATCH,20051.25
+Ste Sfax Avancée,énergie,61.7,medium,TOURNOI,174910.05
+Groupe Nabeul du Nord,immobilier,168.6,medium,TOURNOI,147788.89
+Établissements Ben Arous du Nord,commerce,21.3,small,TOURNOI,39923.49
+Tunisie Lait,agroalimentaire,50,small,MATCH,19608.06
+Compagnie Ben Arous Elite,assurance,15.2,small,MATCH,6773.79
+Total Tunisie,pétrole,390,large,MATCH,251952.92
+Compagnie Sfax Plus,commerce,124.8,medium,MATCH,72419.99
+SARL Ben Arous Pro,énergie,184.7,medium,MATCH,123694.56
+Office Tunis du Sud,assurance,25.3,small,MATCH,13622.05
+SARL Gafsa Elite,construction,138.5,medium,TOURNOI,131976.2
+Industries Kairouan du Sud,commerce,9.8,small,MATCH,20214.35
+Office Gabes du Sud,tourisme,16.7,small,MATCH,16059.3
+STEG,énergie,1309,large,TOURNOI,1118985.82
+Ste Gabes Elite,énergie,173.8,medium,MATCH,170271.46
+Agence Bizerte Express,commerce,118.3,medium,MATCH,65925.18
+Agence Ariana Centrale,construction,199.8,medium,TOURNOI,95550.53
+BIAT,banque,520,large,MATCH,559648.67
+Agence Sousse de l'Est,industrie,33.1,small,MATCH,11823.93
+SOMOCER,construction,55,small,MATCH,22415.58
+BH Bank,banque,240,large,MATCH,317946.37
+Agence Bizerte Moderne,assurance,193.7,medium,MATCH,164551.73
+Compagnie Bizerte du Nord,textile,33.8,small,TOURNOI,14142.09
+Sagem Tunisie,électronique,105,medium,MATCH,41009.24
+Compagnie Nabeul du Nord,construction,124.9,medium,TOURNOI,69831.74
+Société Tunisienne Ben Arous Moderne,commerce,23.7,small,MATCH,29538.27
+Agence Nabeul Services,commerce,150.9,medium,TOURNOI,86839.84
+Agence Gafsa Express,tourisme,8.7,small,MATCH,13535.76
+Établissements Sfax de l'Est,textile,47.9,small,TOURNOI,24612.13
+Société Tunisienne Gafsa de l'Ouest,banque,5.9,small,TOURNOI,36694.28
+SARL Bizerte de l'Ouest,transport,115.1,medium,MATCH,111262.31
+Industries Ben Arous Plus,énergie,20.9,small,MATCH,24175.08
+Compagnie Ben Arous de l'Ouest,construction,123.3,medium,TOURNOI,144416.43
+Entreprise Nabeul de l'Est,commerce,18.1,small,TOURNOI,28066.09
+SARL Ariana Express,assurance,84.1,medium,MATCH,98293.69
+Établissements Nabeul du Nord,agroalimentaire,303.1,large,TOURNOI,548158.77
+SARL Ariana Pro,transport,14.1,small,TOURNOI,14230.05
+Industries Tunis Nationale,textile,16.0,small,TOURNOI,32672.63
+Compagnie Sousse Premium,textile,19.0,small,MATCH,16311.31
+SARL Gafsa Nationale,construction,228.7,large,MATCH,190769.9
+Compagnie Tunis de l'Ouest,technologie,104.9,medium,TOURNOI,170245.26
+El Mazraa,agroalimentaire,50,small,MATCH,13564.8
+Compagnie Monastir Services,banque,307.1,large,TOURNOI,752201.01
+Le Moteur,mécanique,124,medium,TOURNOI,56222.66
+SONEDE,eau,210,large,MATCH,288633.43
+Groupe Bizerte de l'Ouest,pharmacie,53.9,medium,TOURNOI,127769.59
+Groupe Gafsa de l'Est,banque,192.4,medium,TOURNOI,175935.37
+Compagnie Nabeul Pro,construction,10.4,small,MATCH,11001.22
+Ste Medenine Premium,construction,38.7,small,TOURNOI,16358.62
+Groupe Medenine de l'Ouest,leasing,29.3,small,MATCH,13522.81
+Groupe Gafsa Centrale,agroalimentaire,9.8,small,TOURNOI,8416.94
+Groupe Sousse Avancée,construction,5.1,small,MATCH,5210.11
+Industries Gafsa Centrale,technologie,619.1,large,TOURNOI,641102.44
+STIR,pétrole,1753,large,MATCH,819182.62
+Établissements Ariana Express,commerce,90.3,medium,MATCH,45806.84
+Établissements Monastir Express,banque,24.5,small,TOURNOI,41594.46
+Groupe Tunis Pro,pharmacie,17.5,small,MATCH,7527.21
+Banque de Tunisie,banque,180,large,TOURNOI,365437.75
+Attijari Leasing,leasing,75,medium,TOURNOI,52921.27
+Entreprise Nabeul Pro,immobilier,97.6,medium,MATCH,52835.18
+SARL Monastir Internationale,assurance,20.2,small,TOURNOI,47508.83
+Agence Gafsa Plus,tourisme,143.7,medium,TOURNOI,133931.5
+SARL Kairouan Moderne,énergie,114.5,medium,TOURNOI,79280.35
+Société Tunisienne Gafsa Pro,agroalimentaire,15.0,small,TOURNOI,19299.39
+Groupe Chimique Tunisien,chimie,980,large,TOURNOI,469301.06
+Groupe Kairouan de l'Est,énergie,28.4,small,TOURNOI,21630.03
+Compagnie Gafsa Avancée,transport,240.6,large,MATCH,247213.93
+STIAL,agroalimentaire,98,medium,TOURNOI,72033.39
+Industries Tunis Services,agroalimentaire,684.1,large,TOURNOI,412794.69
+Groupe Kairouan de l'Est,énergie,28.4,small,MATCH,24141.62
+Établissements Gafsa Internationale,tourisme,319.0,large,TOURNOI,407730.49
+Entreprise Ben Arous Nationale,transport,47.7,small,MATCH,12566.78
+Ste Nabeul de l'Ouest,transport,158.5,medium,MATCH,33087.23
+Société Tunisienne Kairouan du Sud,construction,58.8,medium,MATCH,52884.69
+Ste Medenine Avancée,assurance,32.3,small,TOURNOI,49851.07
+Pharmacie Centrale Tunisie,pharmacie,434,large,MATCH,299510.4
+Compagnie Bizerte Moderne,télécommunications,178.4,medium,MATCH,89619.39
+Groupe Monastir Centrale,banque,38.4,small,TOURNOI,53275.73
+SOTUCHOC,agroalimentaire,80,small,MATCH,30937.82
+Établissements Monastir Plus,énergie,27.8,small,MATCH,31329.34
+Ste Bizerte Services,leasing,20.3,small,TOURNOI,25403.49
+SFBT,agroalimentaire,323,large,TOURNOI,268741.46
+SARL Bizerte Plus,industrie,165.1,medium,TOURNOI,121620.83
+Compagnie Gabes Internationale,industrie,49.8,small,TOURNOI,29226.06
+Compagnie Bizerte Nationale,construction,29.9,small,MATCH,17167.38
+BNA,banque,280,large,MATCH,409930.68
+Entreprise Sousse Express,pharmacie,151.2,medium,MATCH,87418.81
+Groupe Gafsa Plus,télécommunications,33.2,small,TOURNOI,47089.16
+Ste Tunis du Nord,textile,159.9,medium,MATCH,112517.35
+Office Kairouan Moderne,banque,96.2,medium,TOURNOI,79117.69
+SARL Kairouan Premium,leasing,141.4,medium,TOURNOI,127551.07
+Office Tunis du Sud,assurance,25.3,small,TOURNOI,27609.21
+SARL Bizerte Plus,industrie,165.1,medium,MATCH,116140.43
+Ste Ben Arous Services,leasing,13.5,small,TOURNOI,27315.9
+Établissements Medenine Centrale,textile,124.1,medium,MATCH,63823.86
+Compagnie Sfax Moderne,pharmacie,18.5,small,TOURNOI,21163.39
+Office Ariana Centrale,assurance,159.1,medium,TOURNOI,124388.92
+Société Tunisienne Medenine de l'Est,textile,39.3,small,MATCH,12117.92
+Groupe Nabeul Plus,leasing,118.6,medium,MATCH,66152.95
+Office Nabeul Internationale,assurance,176.5,medium,MATCH,82825.93
+Entreprise Medenine Express,technologie,41.0,small,MATCH,23107.38
+Industries Gafsa Moderne,industrie,101.6,medium,MATCH,75585.7
+Agence Bizerte Services,tourisme,81.9,medium,MATCH,46430.03
+Société Tunisienne Kairouan Express,agroalimentaire,125.8,medium,TOURNOI,135028.35
+Agence Sfax Express,leasing,18.2,small,TOURNOI,12319.47
+Industries Nabeul Elite,immobilier,48.3,small,MATCH,18676.86
+Entreprise Sousse Internationale,leasing,141.7,medium,MATCH,76883.84
+SARL Bizerte Avancée,transport,45.7,small,TOURNOI,18534.28
+Groupe Bizerte Elite,pharmacie,19.8,small,TOURNOI,13978.95
+Société Tunisienne Monastir Internationale,tourisme,27.6,small,TOURNOI,16648.72
+Entreprise Ariana de l'Est,construction,18.3,small,MATCH,13258.68
+Établissements Monastir Premium,industrie,33.8,small,TOURNOI,37293.77
+SARL Ben Arous Express,textile,36.9,small,MATCH,25222.51
+Office Ariana Centrale,assurance,159.1,medium,MATCH,112946.33
+SARL Bizerte Avancée,transport,45.7,small,MATCH,25585.42
+Agence Ariana Plus,industrie,6.3,small,TOURNOI,27335.28
+Industries Gabes Avancée,leasing,7.8,small,TOURNOI,7362.61
+Compagnie Ariana Nationale,agroalimentaire,59.9,medium,MATCH,69516.16
+Office Medenine Premium,industrie,9.5,small,MATCH,8507.44
+Compagnie Tunis de l'Ouest,technologie,104.9,medium,MATCH,60740.51
+Groupe Délice,agroalimentaire,380,large,TOURNOI,563501.59
+Ste Gafsa Moderne,assurance,14.6,small,MATCH,6884.72
+Groupe Kairouan Express,énergie,39.8,small,MATCH,29080.93
+Compagnie Kairouan du Sud,commerce,125.0,medium,MATCH,58939.66
+Agence Gabes Nationale,banque,23.7,small,TOURNOI,21363.97
+Office Monastir Avancée,énergie,30.3,small,MATCH,32642.04
+INESS Confection,textile,83,medium,MATCH,62739.76
+SARL Ben Arous Premium,transport,130.7,medium,TOURNOI,105253.38
+Agence Bizerte du Nord,leasing,18.6,small,TOURNOI,23103.25
+Ciments Djebel Oust,construction,105,medium,MATCH,107592.23
+Société Tunisienne Tunis Nationale,technologie,85.7,medium,MATCH,110614.3
+Industries Monastir Elite,textile,557.7,large,TOURNOI,556433.43
+Agence Nabeul de l'Ouest,assurance,11.0,small,MATCH,15607.02
+Office Kairouan du Nord,industrie,148.7,medium,MATCH,70151.48
+Industries Monastir Avancée,agroalimentaire,586.9,large,TOURNOI,426513.28
+Groupe Nabeul du Sud,télécommunications,40.7,small,TOURNOI,39382.13
+Agence Gabes Pro,leasing,44.6,small,TOURNOI,32002.95
+Lee Cooper Tunisie,textile,49,small,TOURNOI,29001.94
+Société Tunisienne Ariana Plus,télécommunications,146.9,medium,TOURNOI,135308.17
+Entreprise Bizerte Services,banque,61.8,medium,TOURNOI,174390.6
+Agence Nabeul Avancée,industrie,107.1,medium,MATCH,34889.74
+Magasin General,commerce,180,large,MATCH,102217.61
+Établissements Sfax du Sud,tourisme,174.4,medium,TOURNOI,105939.63
+Agence Bizerte Services,tourisme,81.9,medium,TOURNOI,169506.04
+Société Tunisienne Ariana Nationale,télécommunications,9.9,small,MATCH,29567.6
+Entreprise Kairouan Moderne,tourisme,24.6,small,MATCH,17633.55
+SARL Medenine Pro,pharmacie,46.2,small,TOURNOI,22530.03
+Compagnie Nabeul Moderne,énergie,38.7,small,MATCH,28704.06
+Sagem Tunisie,électronique,105,medium,TOURNOI,140383.9
+STB Bank,banque,200,large,TOURNOI,647990.74
+Entreprise Ben Arous Nationale,transport,47.7,small,TOURNOI,31046.54
+Société Tunisienne Nabeul du Nord,tourisme,32.1,small,MATCH,19535.64
+Compagnie Bizerte Avancée,leasing,11.7,small,MATCH,10957.01
+Compagnie Tunis Internationale,industrie,134.8,medium,TOURNOI,57251.39
+Compagnie Sfax Moderne,pharmacie,18.5,small,MATCH,10380.65
+Office Gabes Nationale,télécommunications,22.8,small,MATCH,32821.45
+Office Sousse Moderne,commerce,29.8,small,MATCH,17803.6
+Société Tunisienne Monastir de l'Est,assurance,539.8,large,TOURNOI,537088.48
+SARL Monastir Plus,industrie,614.2,large,TOURNOI,382222.93
+Entreprise Gafsa Elite,textile,6.1,small,TOURNOI,17639.02
+Groupe Monastir Elite,construction,60.3,medium,TOURNOI,71721.99
+Entreprise Bizerte Nationale,textile,5.6,small,TOURNOI,22871.29
+Industries Ben Arous Services,technologie,74.4,medium,TOURNOI,101590.37
+Groupe Medenine Elite,transport,15.1,small,TOURNOI,29006.88
+Industries Kairouan de l'Est,immobilier,29.6,small,TOURNOI,17038.85
+DAV Tunisie,industrie,126,large,TOURNOI,397307.54
+Ste Sfax du Sud,télécommunications,146.3,medium,MATCH,115717.14
+Office Medenine du Nord,tourisme,181.5,medium,TOURNOI,184135.65
+Office Sousse du Sud,transport,113.5,medium,MATCH,83089.96
+Groupe Ariana Plus,pharmacie,28.2,small,MATCH,12686.8
+Ste Nabeul Avancée,leasing,23.4,small,TOURNOI,30413.11
+Société Tunisienne Tunis Nationale,technologie,85.7,medium,TOURNOI,74787.6
+Société Tunisienne Nabeul Nationale,immobilier,101.7,medium,MATCH,88695.62
+Entreprise Gabes Moderne,assurance,39.3,small,MATCH,18448.01
+Établissements Sfax du Sud,tourisme,174.4,medium,MATCH,86955.2
+Société Tunisienne Bizerte Services,technologie,165.5,medium,TOURNOI,155717.02
+Industries Gafsa Moderne,industrie,101.6,medium,TOURNOI,143994.52
+Office Monastir Plus,agroalimentaire,16.3,small,MATCH,17672.24
+Entreprise Nabeul Moderne,leasing,193.1,medium,TOURNOI,161003.48
+SEABG,agroalimentaire,199,large,MATCH,162701.17
+Agence Nabeul Premium,télécommunications,493.8,large,TOURNOI,711551.17
+SARL Sfax Nationale,commerce,109.6,medium,MATCH,50715.27
+SARL Nabeul Plus,énergie,23.1,small,MATCH,9033.29
+Shell Tunisie,pétrole,403,large,TOURNOI,325695.32
+Industries Tunis de l'Ouest,tourisme,150.0,medium,TOURNOI,193006.68
+Office Ben Arous Pro,textile,9.9,small,TOURNOI,23644.19
+Office Sfax Express,banque,9.2,small,TOURNOI,44723.43
+Entreprise Gabes Centrale,pharmacie,36.6,small,TOURNOI,32468.58
+Compagnie Gafsa Avancée,transport,240.6,large,TOURNOI,522987.53
+Telnet Holding,technologie,160,medium,MATCH,136174.95
+Groupe Gafsa Premium,immobilier,110.9,medium,MATCH,74173.45
+Compagnie Kairouan de l'Ouest,immobilier,19.1,small,MATCH,13625.15
+Établissements Ariana Express,commerce,90.3,medium,TOURNOI,122776.34
+Autronic,automobile,98,medium,TOURNOI,115186.79
+Ste Medenine Avancée,assurance,32.3,small,MATCH,21483.94
+Établissements Sfax Premium,construction,18.3,small,MATCH,8989.07
+Office Monastir Services,pharmacie,784.3,large,TOURNOI,375759.21
+Groupe Tunis Moderne,pharmacie,116.3,medium,MATCH,52128.58
+SARL Monastir Centrale,énergie,35.4,small,TOURNOI,26944.61
+Établissements Ariana Pro,textile,797.3,large,MATCH,434311.41
+Industries Tunis Services,agroalimentaire,684.1,large,MATCH,256795.76
+Office Ben Arous Express,textile,608.2,large,TOURNOI,263833.7
+Ste Sousse du Nord,agroalimentaire,7.0,small,TOURNOI,7520.6
+Groupe Gabes du Nord,agroalimentaire,382.6,large,MATCH,314093.64
+Ste Sfax du Nord,tourisme,13.1,small,MATCH,9167.88
+Groupe Medenine de l'Ouest,leasing,29.3,small,TOURNOI,22320.97
+Staroil,pétrole,104,medium,MATCH,55693.97
+Tunisie Leasing,leasing,128,large,MATCH,175042.04
+Établissements Tunis Internationale,commerce,123.5,medium,MATCH,71866.32
+SARL Monastir Elite,industrie,25.7,small,TOURNOI,26881.76
+Zitouna Bank,banque,100,medium,MATCH,87610.63
+Industries Ben Arous Services,technologie,74.4,medium,MATCH,61238.0
+Entreprise Sfax Pro,transport,63.6,medium,MATCH,75905.96
+Groupe Ariana du Nord,agroalimentaire,786.7,large,TOURNOI,603967.87
+STIAL,agroalimentaire,98,medium,MATCH,60216.44
+Compagnie Nabeul du Nord,construction,124.9,medium,MATCH,95765.08
+Office Medenine Centrale,pharmacie,48.4,small,TOURNOI,44684.43
+SARL Bizerte de l'Ouest,transport,115.1,medium,TOURNOI,111480.02
+Industries Kairouan Premium,tourisme,8.1,small,TOURNOI,27122.07
+Compagnie Ben Arous Moderne,agroalimentaire,21.3,small,TOURNOI,26891.74
+Société Tunisienne Sousse Express,énergie,29.9,small,MATCH,23880.25
+SARL Ariana de l'Ouest,télécommunications,712.0,large,TOURNOI,708040.28
+Arab Tunisian Lease,leasing,75,medium,TOURNOI,121698.49
+Industries Bizerte Services,banque,37.2,small,MATCH,16725.15
+Établissements Sousse Pro,construction,14.6,small,TOURNOI,21132.64
+Entreprise Sousse Internationale,leasing,141.7,medium,TOURNOI,78742.81
+Office Gabes du Sud,tourisme,16.7,small,TOURNOI,9878.77
+Agence Tunis Centrale,transport,165.0,medium,TOURNOI,80627.79
+Staroil,pétrole,104,medium,TOURNOI,116686.45
+Wifak Bank,banque,80,medium,TOURNOI,169889.1
+Ciments Djebel Oust,construction,105,medium,TOURNOI,76020.67
+Ste Kairouan Avancée,agroalimentaire,32.7,small,MATCH,18321.75
+SARL Gabes Elite,industrie,723.3,large,TOURNOI,560221.67
+Société Tunisienne Sousse Centrale,textile,247.4,large,MATCH,211537.71
+Entreprise Nabeul Pro,immobilier,97.6,medium,TOURNOI,81718.55
+Établissements Nabeul Express,industrie,105.7,medium,MATCH,39961.06
+SARL Sousse de l'Est,transport,132.8,medium,MATCH,66756.42
+Groupe Monastir Centrale,banque,38.4,small,MATCH,22782.99
+Ste Ben Arous de l'Est,transport,14.8,small,TOURNOI,27303.11
+Ste Tunis Internationale,technologie,14.2,small,MATCH,4330.65
+Entreprise Ben Arous Centrale,commerce,37.1,small,TOURNOI,9513.7
+Compagnie Ariana Internationale,agroalimentaire,31.0,small,MATCH,22527.1
+Société Tunisienne Ariana Plus,télécommunications,146.9,medium,MATCH,99389.55
+Société Tunisienne Gabes Centrale,technologie,47.0,small,MATCH,32155.21
+Établissements Sfax Premium,construction,18.3,small,TOURNOI,12932.88
+Office Sfax Elite,transport,33.8,small,TOURNOI,42521.23
+Ste Gafsa Centrale,textile,184.8,medium,MATCH,60058.07
+Société Tunisienne Gabes Express,télécommunications,14.0,small,MATCH,11108.68
+Compagnie Nabeul Pro,construction,10.4,small,TOURNOI,47062.48
+Office Gafsa de l'Est,commerce,44.3,small,TOURNOI,16398.65
+Société Tunisienne Monastir de l'Est,assurance,539.8,large,MATCH,406709.61
+SOMOCER,construction,55,small,TOURNOI,22787.56
+Industries Kairouan Express,technologie,160.1,medium,MATCH,62183.26
+Société Tunisienne Gabes Premium,industrie,25.2,small,TOURNOI,21688.3
+Groupe Tunis Elite,technologie,151.1,medium,MATCH,125943.39
+SNDP,pétrole,913,large,TOURNOI,776466.33
+Office Ben Arous Elite,énergie,532.5,large,MATCH,358335.71
+Office Sfax Express,banque,9.2,small,MATCH,14942.17
+Office Ariana Nationale,tourisme,151.4,medium,TOURNOI,112123.53
+Groupe Ariana du Nord,agroalimentaire,786.7,large,MATCH,402007.34
+Office Gabes Internationale,énergie,690.1,large,MATCH,732980.34
+Agence Medenine Internationale,construction,39.9,small,TOURNOI,12603.48
+Établissements Gafsa Express,pharmacie,230.9,large,MATCH,320279.18
+Entreprise Ariana Nationale,tourisme,135.6,medium,MATCH,98514.01
+Ste Bizerte Plus,immobilier,117.2,medium,TOURNOI,103195.21
+Compagnie Tunis Plus,tourisme,130.3,medium,TOURNOI,83459.11
+Attijari Bank,banque,350,large,MATCH,330650.12
+Établissements Nabeul du Nord,agroalimentaire,303.1,large,MATCH,261112.29
+Ste Bizerte de l'Est,énergie,17.5,small,MATCH,30795.41
+Société Tunisienne Gabes Express,télécommunications,14.0,small,TOURNOI,34396.69
+Office Gabes de l'Ouest,textile,176.4,medium,TOURNOI,63588.89
+Ste Ariana Nationale,commerce,7.3,small,TOURNOI,33344.89
+Agence Sousse Nationale,commerce,29.7,small,MATCH,19628.18
+Industries Nabeul Moderne,leasing,470.9,large,MATCH,202882.41
+COMAR,assurance,105,medium,MATCH,103505.49
+Office Ben Arous Internationale,banque,49.7,small,TOURNOI,31725.54
+Industries Sfax Internationale,commerce,35.2,small,TOURNOI,30827.93
+OACA,transport aérien,210,large,TOURNOI,421846.14
+Société Tunisienne Ben Arous Moderne,commerce,23.7,small,TOURNOI,36147.94
+Tunisie Cables,électrique,53,small,TOURNOI,21164.18
+Agence Nabeul Avancée,industrie,107.1,medium,TOURNOI,54162.8
+Groupe Kairouan Avancée,transport,74.5,medium,MATCH,33948.34
+Office Medenine Elite,textile,46.1,small,TOURNOI,56699.83
+Compagnie Bizerte Plus,agroalimentaire,24.1,small,TOURNOI,43142.67
+Ste Kairouan Avancée,agroalimentaire,32.7,small,TOURNOI,30721.03
+Groupe Gabes Pro,agroalimentaire,54.6,medium,MATCH,83552.92
+Monoprix Tunisie,commerce,220,large,MATCH,136082.38
+Groupe Gabes Pro,agroalimentaire,54.6,medium,TOURNOI,102480.61
+SARL Kairouan Premium,leasing,141.4,medium,MATCH,76840.66
+Groupe Nabeul Plus,leasing,118.6,medium,TOURNOI,127342.09
+Leoni Tunisie,électrique,139,large,MATCH,148176.11
+Société Tunisienne Ariana Pro,télécommunications,14.3,small,MATCH,21288.8
+Entreprise Kairouan du Sud,immobilier,95.2,medium,MATCH,77822.82
+Ste Gafsa Moderne,assurance,14.6,small,TOURNOI,34284.99
+Carthage Power Company,énergie,160,large,TOURNOI,694218.28
+Établissements Sfax de l'Ouest,pharmacie,48.1,small,MATCH,35759.04
+Ste Ariana Elite,transport,17.0,small,TOURNOI,21921.68
+Groupe Tunis Elite,technologie,151.1,medium,TOURNOI,125201.97
+Ste Sousse Services,télécommunications,33.0,small,TOURNOI,39935.33
+SARL Sousse Elite,énergie,34.7,small,TOURNOI,28116.05
+Office Monastir du Sud,énergie,26.0,small,TOURNOI,36135.79
+ASTREE,assurance,110,medium,MATCH,112910.7
+SFBT,agroalimentaire,323,large,MATCH,126640.71
+One Tech,technologie,140,medium,TOURNOI,103093.36
+Groupe Medenine Pro,leasing,25.1,small,MATCH,11696.5
+Groupe Bizerte Elite,pharmacie,19.8,small,MATCH,16152.03
+Industries Tunis Elite,leasing,349.2,large,MATCH,151386.83
+Ste Medenine Premium,construction,38.7,small,MATCH,8677.28
+Établissements Gafsa Internationale,tourisme,319.0,large,MATCH,295282.81
+Agence Gafsa Plus,tourisme,143.7,medium,MATCH,76906.82
+Ste Kairouan du Nord,leasing,379.2,large,TOURNOI,285799.59
+Entreprise Kairouan du Sud,immobilier,95.2,medium,TOURNOI,98807.29
+Société Tunisienne Sousse Express,énergie,29.9,small,TOURNOI,19443.32
+Établissements Kairouan Avancée,énergie,6.8,small,MATCH,19042.58
+Attijari Bank,banque,350,large,TOURNOI,329652.19
+Société Tunisienne Bizerte Nationale,tourisme,509.2,large,MATCH,229715.73
+SARTEX,textile,65,small,MATCH,15848.51
+ASTREE,assurance,110,medium,TOURNOI,75451.62
+Société Tunisienne Bizerte Premium,immobilier,28.6,small,MATCH,8548.86
+STIP,pneumatique,94,medium,TOURNOI,99047.74
+Ste Sousse du Nord,agroalimentaire,7.0,small,MATCH,9539.72
+SARL Ariana Express,assurance,84.1,medium,TOURNOI,73330.65
+Ste Sfax du Sud,télécommunications,146.3,medium,TOURNOI,114435.76
+Groupe Gafsa Express,leasing,7.3,small,TOURNOI,15998.05
+Office Gabes Elite,construction,80.2,medium,TOURNOI,125017.82
+Office Gafsa de l'Est,commerce,44.3,small,MATCH,15185.76
+Compagnie Ben Arous Moderne,agroalimentaire,21.3,small,MATCH,15505.87
+Amen Bank,banque,260,large,TOURNOI,410606.2
+Entreprise Nabeul Premium,pharmacie,82.9,medium,MATCH,56874.44
+Compagnie Sfax Plus,commerce,124.8,medium,TOURNOI,136556.87
+ONP,services postaux,139,large,TOURNOI,199475.13
+Agence Tunis Centrale,transport,165.0,medium,MATCH,78433.94
+Ste Gafsa Elite,commerce,136.9,medium,TOURNOI,124971.51
+ONP,services postaux,139,large,MATCH,179850.28
+Office Kairouan Services,commerce,294.5,large,TOURNOI,225107.93
+Best Lease,leasing,60,small,TOURNOI,29927.05
+Entreprise Sfax Avancée,construction,134.2,medium,TOURNOI,141360.7
+Office Kairouan Services,commerce,294.5,large,MATCH,162133.04
+Ste Sousse du Sud,transport,8.8,small,MATCH,4469.02
+Arab Tunisian Lease,leasing,75,medium,MATCH,56729.55
+Tunisair,transport aérien,898,large,TOURNOI,358093.16
+SARL Monastir de l'Ouest,tourisme,97.1,medium,TOURNOI,147722.24
+SARL Sousse Moderne,tourisme,490.8,large,MATCH,259949.31
+Ste Sfax Plus,commerce,17.4,small,TOURNOI,24862.9
+SARL Monastir Internationale,assurance,20.2,small,MATCH,15107.67
+Hexabyte,internet,55,small,MATCH,36307.08
+Ste Gabes Plus,textile,74.4,medium,TOURNOI,116473.82
+Industries Medenine Nationale,énergie,90.6,medium,TOURNOI,131860.53
+Société Tunisienne Kairouan du Sud,construction,58.8,medium,TOURNOI,63293.26
+Ste Sousse de l'Ouest,transport,102.5,medium,MATCH,57056.18
+SARL Monastir Pro,construction,588.8,large,MATCH,352821.19
+SARL Ben Arous Premium,transport,130.7,medium,MATCH,76635.76
+Entreprise Gabes Centrale,pharmacie,36.6,small,MATCH,14033.04
+Industries Gafsa Plus,télécommunications,7.9,small,TOURNOI,19314.98
+OACA,transport aérien,210,large,MATCH,204187.24
+Entreprise Medenine Express,technologie,41.0,small,TOURNOI,52100.19
+Shell Tunisie,pétrole,403,large,MATCH,280243.75
+STIA,automobile,54,small,TOURNOI,22131.01
+Office Nabeul Internationale,assurance,176.5,medium,TOURNOI,132227.62
+UIB,banque,150,medium,TOURNOI,114406.56
+Groupe Gafsa Centrale,agroalimentaire,9.8,small,MATCH,12730.27
+Entreprise Sfax Pro,transport,63.6,medium,TOURNOI,116115.03
+ALMES,agroalimentaire,93,medium,MATCH,55819.37
+Ste Monastir Express,transport,142.6,medium,MATCH,84092.08
+Établissements Sfax de l'Est,textile,47.9,small,MATCH,26935.74
+Compagnie Medenine Elite,commerce,68.9,medium,TOURNOI,120608.15
+Agence Nabeul Services,commerce,150.9,medium,MATCH,34974.6
+Groupe Gafsa Moderne,pharmacie,275.7,large,MATCH,190800.87
+Agence Sfax Avancée,industrie,31.1,small,TOURNOI,13537.44
+Établissements Monastir Pro,leasing,48.0,small,MATCH,14027.15
+Groupe Gafsa Elite,industrie,459.6,large,TOURNOI,384230.15
+Office Ariana Elite,pharmacie,82.8,medium,TOURNOI,154182.75
+Ste Sousse du Sud,transport,8.8,small,TOURNOI,13439.77
+Ciments Bizerte,construction,48,medium,TOURNOI,89453.47
+Office Gabes Moderne,télécommunications,646.2,large,TOURNOI,680760.97
+Compagnie Nabeul Premium,banque,37.8,small,TOURNOI,26664.38
+Entreprise Sousse Express,pharmacie,151.2,medium,TOURNOI,157492.48
+Industries Monastir Plus,industrie,158.0,medium,TOURNOI,109851.62
+Office Bizerte Express,énergie,103.1,medium,MATCH,87149.37
+Office Ariana de l'Est,tourisme,63.8,medium,TOURNOI,117600.84
+Carthage Power Company,énergie,160,large,MATCH,241368.59
+ONH,agroalimentaire,247,large,MATCH,354522.2
+Le Moteur,mécanique,124,medium,MATCH,69341.45
+Industries Tunis de l'Ouest,tourisme,150.0,medium,MATCH,104565.72
+Ste Sfax Avancée,énergie,61.7,medium,MATCH,58590.08
+Groupe Nabeul de l'Ouest,énergie,47.3,small,TOURNOI,52520.45
+Ste Monastir Premium,pharmacie,183.8,medium,MATCH,92996.25
+Société Tunisienne Kairouan Elite,industrie,90.4,medium,MATCH,98036.06
+Ste Kairouan de l'Ouest,industrie,171.1,medium,TOURNOI,177855.1
+Agence Gabes Pro,leasing,44.6,small,MATCH,17947.04
+SARL Tunis Express,leasing,14.8,small,TOURNOI,24224.13
+Établissements Ben Arous du Nord,commerce,21.3,small,MATCH,17312.16
+Attijari Leasing,leasing,75,medium,MATCH,101703.9
+SARL Monastir Centrale,énergie,35.4,small,MATCH,13758.0
+Compagnie Sfax Avancée,construction,140.9,medium,TOURNOI,171423.45
+Groupe Ariana Internationale,banque,782.0,large,MATCH,447979.76
+Groupe Sousse Elite,industrie,61.3,medium,MATCH,83913.39
+Office Sousse du Sud,transport,113.5,medium,TOURNOI,63193.04
+Agence Kairouan Services,immobilier,10.6,small,TOURNOI,12261.03
+Industries Gabes Avancée,leasing,7.8,small,MATCH,9823.76
+Établissements Gafsa Express,pharmacie,230.9,large,TOURNOI,661402.6
+Établissements Tunis de l'Est,commerce,29.0,small,TOURNOI,18986.89
+Compagnie Nabeul Nationale,construction,25.7,small,MATCH,10574.44
+SARL Kairouan Moderne,énergie,114.5,medium,MATCH,94733.63
+Hannibal Lease,leasing,55,small,MATCH,13289.65
+Office Sousse Plus,agroalimentaire,27.9,small,TOURNOI,14746.87
+Tunisie Lait,agroalimentaire,50,small,TOURNOI,21174.74
+Industries Monastir Centrale,banque,14.6,small,MATCH,29576.85
+OCT,commerce,216,large,MATCH,180697.08
+SARL Ben Arous du Nord,technologie,532.0,large,MATCH,335407.05
+Groupe Sfax Moderne,technologie,16.2,small,TOURNOI,43199.67
+Ste Ariana Plus,technologie,133.8,medium,TOURNOI,155394.82
+Société Tunisienne Gabes du Sud,énergie,44.7,small,MATCH,28454.6
+Industries Medenine Nationale,énergie,90.6,medium,MATCH,75801.06
+Entreprise Ben Arous Centrale,commerce,37.1,small,MATCH,21693.63
+Industries Gafsa Centrale,technologie,619.1,large,MATCH,307174.13
+Ste Monastir Pro,transport,12.9,small,MATCH,12588.46
+COTUNAV,transport maritime,230,large,MATCH,270479.66
+Ooredoo Tunisie,télécommunications,418,large,MATCH,352136.71
+Ste Monastir Express,transport,142.6,medium,TOURNOI,65687.8
+Groupe Ariana Internationale,banque,782.0,large,TOURNOI,534577.22
+Agence Monastir Avancée,leasing,45.5,small,TOURNOI,30794.09
+SARL Sfax Nationale,commerce,109.6,medium,TOURNOI,79794.65
+Ste Nabeul de l'Ouest,transport,158.5,medium,TOURNOI,87918.37
+Société Tunisienne Gabes Internationale,télécommunications,46.5,small,MATCH,43406.52
+Ste Monastir Avancée,transport,48.1,small,MATCH,15595.13
+Ste Gafsa du Nord,construction,191.5,medium,TOURNOI,132777.01
+SARL Monastir de l'Ouest,tourisme,97.1,medium,MATCH,66452.11
+SARL Monastir Elite,industrie,25.7,small,MATCH,9898.01
+Industries Monastir Elite,textile,557.7,large,MATCH,263097.3
+Industries Sousse Services,télécommunications,96.9,medium,TOURNOI,95995.85
+Entreprise Medenine Internationale,énergie,20.3,small,MATCH,15907.13
+Groupe Bizerte Express,agroalimentaire,12.8,small,MATCH,11351.13
+Ste Gabes du Nord,télécommunications,197.2,medium,MATCH,65959.09
+Compagnie Tunis Plus,tourisme,130.3,medium,MATCH,70491.69
+AMI Assurance,assurance,90,medium,MATCH,73458.13
+Établissements Sousse du Nord,tourisme,46.6,small,MATCH,23165.76
+SARL Ariana Elite,commerce,33.7,small,TOURNOI,12472.05
+Ste Bizerte Services,leasing,20.3,small,MATCH,27500.62
+Société Tunisienne Ariana Nationale,télécommunications,9.9,small,TOURNOI,13137.89
+Agence Nabeul Internationale,technologie,123.8,medium,MATCH,80910.17
+Agence Medenine Elite,pharmacie,632.7,large,TOURNOI,635247.41
+Industries Gafsa de l'Est,énergie,668.2,large,TOURNOI,559252.32
+Établissements Monastir Premium,industrie,33.8,small,MATCH,11632.51
+CPG Gafsa,mines,240,large,MATCH,173623.8
+Hexabyte,internet,55,small,TOURNOI,16985.87
+Office Ben Arous Express,textile,608.2,large,MATCH,348945.23
+Groupe Tunis Moderne,pharmacie,116.3,medium,TOURNOI,131633.38
+Établissements Medenine Centrale,textile,124.1,medium,TOURNOI,93150.58
+Office Gabes Elite,construction,80.2,medium,MATCH,71523.35
+Agence Sousse du Nord,pharmacie,49.3,small,MATCH,19628.22
+Industries Monastir Centrale,banque,14.6,small,TOURNOI,15476.37
+Groupe Ben Arous de l'Ouest,pharmacie,26.8,small,TOURNOI,23306.95
+GAT Assurance,assurance,95,medium,MATCH,64377.26
+Groupe Monastir Elite,construction,60.3,medium,MATCH,51845.3
+Ste Sfax du Nord,tourisme,13.1,small,TOURNOI,36675.28
+Établissements Monastir Pro,leasing,48.0,small,TOURNOI,26641.4
+Groupe Gafsa Express,leasing,7.3,small,MATCH,9568.5
+Établissements Sfax Nationale,assurance,106.1,medium,MATCH,117089.55
+Ste Nabeul Avancée,leasing,23.4,small,MATCH,20646.13
+Industries Tunis Plus,leasing,110.6,medium,TOURNOI,131540.0
+Industries Gafsa de l'Est,énergie,668.2,large,MATCH,380177.43
+Office Sfax Internationale,textile,99.3,medium,TOURNOI,150646.02
+SARL Nabeul Premium,technologie,125.4,medium,MATCH,86156.36
+Établissements Tunis du Nord,technologie,359.1,large,TOURNOI,280598.17
+Agence Nabeul Internationale,technologie,123.8,medium,TOURNOI,58527.35
+Agence Gafsa Moderne,transport,96.3,medium,MATCH,55726.12
+Office Sfax Elite,transport,33.8,small,MATCH,23203.51
+Al Baraka Bank,banque,90,medium,TOURNOI,136816.84
+Établissements Tunis Premium,tourisme,54.1,medium,TOURNOI,145187.84
+Groupe Gabes du Nord,agroalimentaire,382.6,large,TOURNOI,461705.59
+Industries Bizerte du Sud,pharmacie,9.4,small,TOURNOI,20894.29
+Compagnie Monastir Services,banque,307.1,large,MATCH,235014.42
+Groupe Tunis Pro,pharmacie,17.5,small,TOURNOI,9030.88
+Entreprise Gafsa Elite,textile,6.1,small,MATCH,13499.26
+Ennakl,commerce,110,medium,MATCH,62735.14
+STIA,automobile,54,small,MATCH,20694.34
+Société Tunisienne Bizerte Nationale,tourisme,509.2,large,TOURNOI,480177.92
+Entreprise Bizerte du Nord,transport,19.9,small,MATCH,17394.38
+Ste Sousse Services,télécommunications,33.0,small,MATCH,22777.28
+Établissements Gabes Avancée,télécommunications,131.9,medium,MATCH,108656.22
+Tunis Re,assurance,120,medium,MATCH,128530.92
+Société Tunisienne Gabes Moderne,industrie,527.3,large,MATCH,277843.18
+ALMES,agroalimentaire,93,medium,TOURNOI,60631.17
+Groupe Monastir de l'Est,pharmacie,46.3,small,TOURNOI,27755.45
+Agence Ariana Plus,industrie,6.3,small,MATCH,7727.62
+Établissements Gabes Avancée,télécommunications,131.9,medium,TOURNOI,114886.91
+BH Bank,banque,240,large,TOURNOI,537715.54
+Société Tunisienne Nabeul Express,énergie,11.0,small,TOURNOI,36348.66
+Industries Sfax Plus,agroalimentaire,25.1,small,TOURNOI,23940.08
+Office Tunis de l'Ouest,industrie,18.0,small,MATCH,18659.3
+Entreprise Gafsa Pro,industrie,124.2,medium,MATCH,68716.3
+Ste Gafsa de l'Ouest,textile,152.7,medium,TOURNOI,131134.98
+Karthago Airlines,transport aérien,107,medium,TOURNOI,64939.75
+GVB Co Tunisie,textile,52,small,TOURNOI,39310.38
+Établissements Monastir Express,banque,24.5,small,MATCH,30376.91
+Compagnie Bizerte Services,leasing,136.8,medium,TOURNOI,85008.48
+Établissements Nabeul Moderne,commerce,112.1,medium,MATCH,69595.8
+Groupe Nabeul du Nord,immobilier,168.6,medium,MATCH,75620.59
+Entreprise Gabes de l'Est,assurance,63.6,medium,TOURNOI,112358.46
+Agence Nabeul du Nord,industrie,21.2,small,TOURNOI,27336.64
+Agence Ben Arous Avancée,immobilier,39.9,small,TOURNOI,26835.03
+Compagnie Gabes Express,transport,23.4,small,MATCH,8149.34
+Office Medenine Premium,industrie,9.5,small,TOURNOI,34018.39
+Office Tunis du Nord,industrie,58.6,medium,MATCH,79517.85
+Industries Bizerte Nationale,textile,248.3,large,MATCH,376854.61
+BTE,banque,120,medium,MATCH,103179.11
+Établissements Medenine de l'Est,industrie,86.3,medium,MATCH,62539.88
+Établissements Sousse du Nord,tourisme,46.6,small,TOURNOI,40917.64
+STIP,pneumatique,94,medium,MATCH,88291.83
+SONEDE,eau,210,large,TOURNOI,353353.38
+SARL Ariana Plus,tourisme,61.1,medium,MATCH,66273.68
+Groupe Sfax Moderne,technologie,16.2,small,MATCH,7721.77
+Groupe Kairouan Nationale,agroalimentaire,117.5,medium,TOURNOI,125003.73
+Société Tunisienne Kairouan Elite,industrie,90.4,medium,TOURNOI,138302.95
+Topnet,internet,70,small,TOURNOI,20989.64
+Ste Ariana Avancée,construction,13.6,small,MATCH,14601.66
+Banque de Tunisie,banque,180,large,MATCH,225630.71
+Compagnie Ariana Internationale,agroalimentaire,31.0,small,TOURNOI,21859.76
+Ste Tunis Moderne,construction,141.5,medium,MATCH,93658.73
+SARL Sousse de l'Est,transport,132.8,medium,TOURNOI,88259.32
+Arab Tunisian Bank,banque,160,medium,TOURNOI,253266.05
+Entreprise Gabes Moderne,assurance,39.3,small,TOURNOI,40894.99
+Compagnie Tunis de l'Est,télécommunications,168.8,medium,TOURNOI,206626.97
+Société Tunisienne Gabes Moderne,industrie,527.3,large,TOURNOI,511344.72
+Société Tunisienne Gabes Internationale,télécommunications,46.5,small,TOURNOI,50445.97
+Compagnie Nabeul Nationale,construction,25.7,small,TOURNOI,12533.68
+Office Gabes Moderne,télécommunications,646.2,large,MATCH,395383.81
+Groupe Gafsa Premium,immobilier,110.9,medium,TOURNOI,130550.36
+Cedria,agroalimentaire,49,small,TOURNOI,32977.9
+BNA,banque,280,large,TOURNOI,443064.19
+Ste Monastir de l'Ouest,technologie,16.6,small,MATCH,19109.8
+Société Tunisienne Medenine Moderne,tourisme,543.0,large,TOURNOI,347227.13
+Établissements Nabeul Express,industrie,105.7,medium,TOURNOI,89881.88
+Agence Bizerte Express,commerce,118.3,medium,TOURNOI,112470.14
+Ste Sousse Moderne,leasing,163.4,medium,TOURNOI,107275.86
+Office Gabes Express,télécommunications,594.6,large,MATCH,567282.12
+Groupe Kairouan Avancée,transport,74.5,medium,TOURNOI,171352.49
+Société Tunisienne Nabeul Nationale,immobilier,101.7,medium,TOURNOI,97735.13
+STEG,énergie,1309,large,MATCH,748982.97
+Compagnie Kairouan Express,assurance,65.0,medium,MATCH,90072.85
+Carthago Ceramic,construction,50,small,TOURNOI,42462.36
+Agence Sfax Express,leasing,18.2,small,MATCH,15879.07
+Office Medenine du Sud,agroalimentaire,54.8,medium,MATCH,36526.28
+Société Tunisienne Tunis Elite,construction,17.0,small,MATCH,13033.48
+Office Sousse Moderne,commerce,29.8,small,TOURNOI,24003.69
+ETAP,pétrole,601,large,MATCH,574981.01
+Groupe Nabeul Centrale,télécommunications,766.5,large,MATCH,395306.51
+BIAT,banque,520,large,TOURNOI,435458.51
+Alkimia,chimie,110,medium,TOURNOI,58583.6
+Entreprise Nabeul Premium,pharmacie,82.9,medium,TOURNOI,69183.83
+Office Gabes Express,télécommunications,594.6,large,TOURNOI,966281.19
+Office Sousse Services,énergie,19.6,small,TOURNOI,46374.34
+Agence Sousse du Nord,pharmacie,49.3,small,TOURNOI,29942.21
+Industries Sfax Internationale,commerce,35.2,small,MATCH,24253.13
+Best Lease,leasing,60,small,MATCH,17134.79
+Groupe Medenine Pro,leasing,25.1,small,TOURNOI,13478.41
+Compagnie Bizerte du Nord,textile,33.8,small,MATCH,21912.31
+Industries Medenine Premium,télécommunications,364.7,large,MATCH,311331.72
+Établissements Tunis du Nord,technologie,359.1,large,MATCH,226356.88
+Compagnie Nabeul Centrale,télécommunications,48.0,small,MATCH,34066.93
+SOTUBI,agroalimentaire,90,medium,MATCH,88129.35
+Société Tunisienne Monastir Internationale,tourisme,27.6,small,MATCH,16728.52
+Office Ariana Elite,pharmacie,82.8,medium,MATCH,49361.19
+Agence Bizerte du Nord,leasing,18.6,small,MATCH,12256.3
+INESS Confection,textile,83,medium,TOURNOI,74204.38
+SARL Nabeul de l'Ouest,énergie,789.4,large,MATCH,484309.31
+Ste Gabes de l'Est,pharmacie,777.3,large,TOURNOI,571493.73
+Industries Kairouan Premium,tourisme,8.1,small,MATCH,10963.53
+Industries Nabeul de l'Ouest,banque,47.8,small,MATCH,18970.2
+Poulina Group,agroalimentaire,450,large,MATCH,252434.93
+Établissements Tunis Nationale,agroalimentaire,162.5,medium,MATCH,113727.03
+Tunisair,transport aérien,898,large,MATCH,386978.37
+Office Bizerte du Sud,pharmacie,10.0,small,TOURNOI,25840.94
+Entreprise Nabeul Moderne,leasing,193.1,medium,MATCH,105573.53
+Entreprise Bizerte du Nord,transport,19.9,small,TOURNOI,9885.14
+Tunisie Sidérurgie,sidérurgie,172,large,MATCH,312258.49
+Industries Nabeul Moderne,leasing,470.9,large,TOURNOI,450166.62
+Office Ariana de l'Est,tourisme,63.8,medium,MATCH,75543.18
+Compagnie Sfax Avancée,construction,140.9,medium,MATCH,93716.17
+DAV Tunisie,industrie,126,large,MATCH,247009.1
+Agence Monastir de l'Ouest,tourisme,145.3,medium,TOURNOI,117925.06
+Agence Tunis Elite,transport,12.1,small,TOURNOI,28151.49
+Entreprise Medenine Internationale,énergie,20.3,small,TOURNOI,50003.93
+COTUNAV,transport maritime,230,large,TOURNOI,297281.57
+STB Bank,banque,200,large,MATCH,288844.06
+Office Medenine Internationale,transport,31.5,small,TOURNOI,31726.93
+Ste Monastir Plus,textile,124.1,medium,TOURNOI,119740.02
+Ste Monastir Pro,transport,12.9,small,TOURNOI,19025.28
+Compagnie Bizerte Avancée,leasing,11.7,small,TOURNOI,20471.21
+Ooredoo Tunisie,télécommunications,418,large,TOURNOI,412887.87
+MES,électrique,101,medium,TOURNOI,78959.79
+Arab Tunisian Bank,banque,160,medium,MATCH,86368.39
+Agence Ben Arous Avancée,immobilier,39.9,small,MATCH,24482.31
+Compagnie Gafsa Elite,industrie,669.6,large,TOURNOI,502648.18
+Autronic,automobile,98,medium,MATCH,85857.77
+Telnet Holding,technologie,160,medium,TOURNOI,160927.22
+Ste Gabes Plus,textile,74.4,medium,MATCH,58587.0
+Groupe Délice,agroalimentaire,380,large,MATCH,271876.42
+SARL Ben Arous Centrale,technologie,157.6,medium,MATCH,83351.35
+Compagnie Tunis de l'Est,télécommunications,168.8,medium,MATCH,130516.22
+Groupe Sousse Express,banque,167.2,medium,MATCH,98801.48
+SOTETEL,télécommunications,85,medium,TOURNOI,199982.19
+Ste Gafsa de l'Ouest,textile,152.7,medium,MATCH,89639.35
+Magasin General,commerce,180,large,TOURNOI,409898.77
+Ste Ariana de l'Est,leasing,16.1,small,TOURNOI,21022.0
+Zitouna Bank,banque,100,medium,TOURNOI,204808.56
+Compagnie Ben Arous Pro,tourisme,177.7,medium,MATCH,70396.15
+Entreprise Ben Arous de l'Ouest,commerce,57.3,medium,TOURNOI,111795.46
+Établissements Medenine de l'Est,industrie,86.3,medium,TOURNOI,41095.23
+Industries Ariana Pro,agroalimentaire,34.1,small,MATCH,26313.97
+Tunisie Cables,électrique,53,small,MATCH,24674.51
+Agence Monastir Avancée,leasing,45.5,small,MATCH,15148.33
+Groupe Kairouan Express,énergie,39.8,small,TOURNOI,37945.89
+Compagnie Ariana de l'Ouest,agroalimentaire,281.4,large,TOURNOI,245744.31
+Agence Nabeul Pro,tourisme,533.5,large,MATCH,271770.44
+Société Tunisienne Nabeul du Nord,tourisme,32.1,small,TOURNOI,23603.01
+Établissements Tunis Nationale,agroalimentaire,162.5,medium,TOURNOI,64951.3
+Groupe Monastir de l'Ouest,assurance,16.5,small,TOURNOI,15444.84
+Établissements Tunis Express,agroalimentaire,5.2,small,TOURNOI,33922.0
+Industries Monastir Plus,industrie,158.0,medium,MATCH,85135.65
+Agence Ariana Moderne,immobilier,15.4,small,TOURNOI,17500.01
+Agence Sousse de l'Est,industrie,33.1,small,TOURNOI,32227.38
+One Tech,technologie,140,medium,MATCH,118027.23
+BTE,banque,120,medium,TOURNOI,178798.36
+Groupe Medenine Elite,transport,15.1,small,MATCH,10411.66
+SARL Ben Arous du Nord,technologie,532.0,large,TOURNOI,432402.62
+Office Tunis de l'Ouest,industrie,18.0,small,TOURNOI,30466.49
+UIB,banque,150,medium,MATCH,67193.63
+Entreprise Medenine de l'Ouest,industrie,45.7,small,TOURNOI,27664.28
+SARL Tunis du Sud,assurance,196.6,medium,TOURNOI,107727.3
+Industries Tunis Nationale,textile,16.0,small,MATCH,13189.63
+Ste Tunis Moderne,construction,141.5,medium,TOURNOI,173089.84
+Agence Medenine Internationale,construction,39.9,small,MATCH,15078.3
+Agence Nabeul Premium,télécommunications,493.8,large,MATCH,343328.32
+Groupe Monastir de l'Ouest,assurance,16.5,small,MATCH,39375.75
+SARL Sousse Elite,énergie,34.7,small,MATCH,29991.61
+Établissements Nabeul Plus,technologie,184.3,medium,MATCH,62713.79
+GVB Co Tunisie,textile,52,small,MATCH,24512.95
+Ste Ariana de l'Est,leasing,16.1,small,MATCH,7984.11
+Ste Ben Arous du Sud,banque,19.5,small,TOURNOI,41219.84
+BH Assurance,assurance,65,small,MATCH,21077.59
+Société Tunisienne Tunis Elite,construction,17.0,small,TOURNOI,32673.81
+Amen Bank,banque,260,large,MATCH,167250.15
+SARL Nabeul Premium,technologie,125.4,medium,TOURNOI,92337.29
+Compagnie Nabeul Premium,banque,37.8,small,MATCH,13154.67
+Société Tunisienne Medenine Nationale,énergie,8.1,small,TOURNOI,10408.93
+Groupe Nabeul du Sud,télécommunications,40.7,small,MATCH,19847.33
+Ste Gafsa Pro,technologie,13.2,small,TOURNOI,44265.84
+Société Tunisienne Kairouan Express,agroalimentaire,125.8,medium,MATCH,64116.76
+Ste Ben Arous de l'Est,transport,14.8,small,MATCH,5408.78
+Office Medenine Pro,textile,42.6,small,MATCH,23967.46
+SARL Nabeul de l'Ouest,énergie,789.4,large,TOURNOI,438026.3
+RNTA,agroalimentaire,741,large,TOURNOI,717753.76
+Société Tunisienne Medenine Services,télécommunications,450.7,large,MATCH,397136.69
+Groupe Nabeul de l'Ouest,énergie,47.3,small,MATCH,11789.2
+Groupe Nabeul Centrale,télécommunications,766.5,large,TOURNOI,426648.17
+Ste Tunis Pro,assurance,428.7,large,TOURNOI,394974.01
+Ciments Bizerte,construction,48,medium,MATCH,60593.66
+Industries Gafsa du Sud,industrie,162.7,medium,TOURNOI,136167.4
+Ste Sousse Moderne,leasing,163.4,medium,MATCH,114505.04
+Ste Sfax Plus,commerce,17.4,small,MATCH,11511.66
+Ste Monastir Elite,assurance,11.2,small,MATCH,27489.54
+Ste Bizerte de l'Est,énergie,17.5,small,TOURNOI,36319.28
+Ste Nabeul Express,technologie,95.4,medium,MATCH,30351.74
+Groupe Sousse Express,banque,167.2,medium,TOURNOI,209472.21
+Industries Kairouan du Sud,commerce,9.8,small,TOURNOI,9919.65
+Société Tunisienne Gabes du Sud,énergie,44.7,small,TOURNOI,34203.31
+Office Monastir Services,pharmacie,784.3,large,MATCH,436357.52
+Industries Sfax Express,télécommunications,130.0,medium,MATCH,119278.52
+COFAT,automobile,58,small,TOURNOI,33385.06
+Groupe Monastir de l'Est,pharmacie,46.3,small,MATCH,15859.49
+Agence Gabes Internationale,télécommunications,43.9,small,TOURNOI,26710.65
+Electrostar,électronique,49,small,MATCH,27077.09
+SARL Ariana Moderne,tourisme,47.5,small,TOURNOI,23961.32
+SARTEX,textile,65,small,TOURNOI,38764.82
+Ste Tunis Internationale,technologie,14.2,small,TOURNOI,31701.89
+Agence Gabes Nationale,banque,23.7,small,MATCH,16648.04
+Entreprise Sfax Avancée,construction,134.2,medium,MATCH,42467.06
+Office Ben Arous Internationale,banque,49.7,small,MATCH,25267.21
+MES,électrique,101,medium,MATCH,105324.3
+SARL Ariana Pro,transport,14.1,small,MATCH,10046.61
+Ste Ben Arous Services,leasing,13.5,small,MATCH,21943.04
+Compagnie Tunis Internationale,industrie,134.8,medium,MATCH,79084.13
+Office Ariana Nationale,tourisme,151.4,medium,MATCH,86196.56
+Leoni Tunisie,électrique,139,large,TOURNOI,409770.94
+SARL Tunis de l'Ouest,textile,31.1,small,MATCH,19960.94
+Établissements Kairouan Avancée,énergie,6.8,small,TOURNOI,9548.58
+Compagnie Sousse Premium,textile,19.0,small,TOURNOI,35524.49
+Office Kairouan Moderne,banque,96.2,medium,MATCH,51635.22
+Société Tunisienne Sousse Centrale,textile,247.4,large,TOURNOI,294723.88
+SNCFT,transport ferroviaire,136,large,MATCH,252955.0
+Entreprise Kairouan de l'Est,transport,145.8,medium,TOURNOI,104517.17
+SARL Tunis de l'Ouest,textile,31.1,small,TOURNOI,31836.54
+Topnet,internet,70,small,MATCH,21210.23
+Groupe Sousse Elite,industrie,61.3,medium,TOURNOI,113966.64
+Ste Medenine du Sud,technologie,544.4,large,MATCH,276643.46
+Société Tunisienne Gabes Centrale,technologie,47.0,small,TOURNOI,19094.76
+STAR Assurance,assurance,140,medium,TOURNOI,172041.94
+Tunisie Leasing,leasing,128,large,TOURNOI,513519.21
+Entreprise Nabeul de l'Est,commerce,18.1,small,MATCH,6382.23
+General Leasing,leasing,58,small,MATCH,19322.85
+Société Tunisienne Sfax Express,tourisme,28.1,small,TOURNOI,32950.59
+Pharmacie Centrale Tunisie,pharmacie,434,large,TOURNOI,380679.22
+Ste Tunis du Nord,textile,159.9,medium,TOURNOI,72250.25
+Agence Medenine Elite,pharmacie,632.7,large,MATCH,250936.32
+Agence Tunis Elite,transport,12.1,small,MATCH,6346.43
+Société Tunisienne Ben Arous Avancée,commerce,43.2,small,MATCH,9419.97
+Entreprise Ben Arous de l'Ouest,commerce,57.3,medium,MATCH,32745.46
+SARL Ben Arous Express,textile,36.9,small,TOURNOI,24040.67
+Ste Gafsa Elite,commerce,136.9,medium,MATCH,56400.24
+Entreprise Medenine Plus,agroalimentaire,34.7,small,TOURNOI,52000.49
+SARL Sfax Pro,leasing,20.0,small,MATCH,14823.42
+Compagnie Ariana Nationale,agroalimentaire,59.9,medium,TOURNOI,83880.38
+Société Tunisienne Sfax Express,tourisme,28.1,small,MATCH,17983.17
+Compagnie Bizerte Centrale,télécommunications,346.3,large,MATCH,236045.58
+Société Tunisienne Medenine Express,textile,91.2,medium,TOURNOI,116251.71
+SARL Gafsa Elite,construction,138.5,medium,MATCH,75032.7
+Industries Nabeul Elite,immobilier,48.3,small,TOURNOI,13049.89
+Industries Gafsa du Sud,industrie,162.7,medium,MATCH,116445.92
+Compagnie Ben Arous Pro,tourisme,177.7,medium,TOURNOI,140612.43
+Office Ariana Internationale,assurance,159.0,medium,TOURNOI,74057.03
+Alkimia,chimie,110,medium,MATCH,41791.83
+Compagnie Nabeul de l'Ouest,banque,701.6,large,MATCH,410908.73
+Établissements Bizerte Moderne,technologie,43.9,small,TOURNOI,59847.7
+Office Ben Arous Premium,banque,11.5,small,TOURNOI,44636.75
+Wifak Bank,banque,80,medium,MATCH,98601.26
+ONH,agroalimentaire,247,large,TOURNOI,406972.68
+Entreprise Bizerte Services,banque,61.8,medium,MATCH,89444.73
+SARL Nabeul Nationale,industrie,27.8,small,MATCH,18654.61
+Office Sousse Plus,agroalimentaire,27.9,small,MATCH,17843.58
+Société Tunisienne Sfax Services,industrie,19.5,small,TOURNOI,13121.55
+El Mazraa,agroalimentaire,50,small,TOURNOI,9722.0
+SARL Bizerte Elite,commerce,32.3,small,TOURNOI,25458.28
+Groupe Ben Arous du Sud,agroalimentaire,151.3,medium,MATCH,80157.88
+Établissements Nabeul Moderne,commerce,112.1,medium,TOURNOI,109114.05
+Société Tunisienne Medenine de l'Est,textile,39.3,small,TOURNOI,22863.29
+Poulina Group,agroalimentaire,450,large,TOURNOI,545741.9
+Office Kairouan Internationale,construction,24.9,small,TOURNOI,12541.07
+Établissements Sfax Nationale,assurance,106.1,medium,TOURNOI,166081.89
+Compagnie Kairouan de l'Ouest,immobilier,19.1,small,TOURNOI,16640.59
+Industries Gabes Elite,agroalimentaire,7.7,small,TOURNOI,33675.34
+Industries Nabeul Services,technologie,16.0,small,TOURNOI,26444.26
+Ste Kairouan de l'Ouest,industrie,171.1,medium,MATCH,139281.12
+AMI Assurance,assurance,90,medium,TOURNOI,107332.84
+Tunisie Telecom,télécommunications,1658,large,MATCH,888380.88
+Industries Sfax Plus,agroalimentaire,25.1,small,MATCH,13259.97
+Nouvelair Tunisie,transport aérien,280,large,TOURNOI,511344.55
+SARL Ben Arous Pro,énergie,184.7,medium,TOURNOI,205420.88
+Ste Ariana Nationale,commerce,7.3,small,MATCH,16308.74
+Entreprise Ariana Nationale,tourisme,135.6,medium,TOURNOI,87768.07
+SARL Monastir Plus,industrie,614.2,large,MATCH,435172.15
+Compagnie Nabeul de l'Ouest,banque,701.6,large,TOURNOI,974645.56
+Société Tunisienne Gafsa Plus,énergie,94.9,medium,TOURNOI,163972.0
+Office Gabes Nationale,télécommunications,22.8,small,TOURNOI,52227.58
+Entreprise Monastir Nationale,tourisme,511.3,large,MATCH,399846.83
+Ste Nabeul Express,technologie,95.4,medium,TOURNOI,83432.63
+Groupe Kairouan Nationale,agroalimentaire,117.5,medium,MATCH,63481.89
+Industries Ben Arous Moderne,industrie,132.7,medium,MATCH,84756.35
+SEABG,agroalimentaire,199,large,TOURNOI,349322.08
+Société Tunisienne Sfax Services,industrie,19.5,small,MATCH,14979.78
+Groupe Gabes de l'Est,industrie,32.4,small,TOURNOI,21621.0
+Compagnie Bizerte Services,leasing,136.8,medium,MATCH,64528.71
+SARL Ariana Elite,commerce,33.7,small,MATCH,18699.28
+Compagnie Tunis Avancée,télécommunications,12.4,small,MATCH,9561.61
+Lee Cooper Tunisie,textile,49,small,MATCH,18643.79
+Industries Bizerte du Sud,pharmacie,9.4,small,MATCH,16508.93
+GlobalNet,internet,65,small,MATCH,22059.59
+Groupe Ariana Elite,immobilier,117.3,medium,TOURNOI,93709.04
+Société Tunisienne Kairouan Services,télécommunications,124.5,medium,TOURNOI,189669.44
+Industries Ariana Pro,agroalimentaire,34.1,small,TOURNOI,45392.06
+Ste Medenine du Sud,technologie,544.4,large,TOURNOI,289229.07
+Ste Gafsa Centrale,textile,184.8,medium,TOURNOI,92806.63
+SOTUCHOC,agroalimentaire,80,small,TOURNOI,44464.72
+Ste Monastir Plus,textile,124.1,medium,MATCH,73307.84
+Compagnie Bizerte Moderne,télécommunications,178.4,medium,TOURNOI,99016.06
+Industries Gabes Elite,agroalimentaire,7.7,small,MATCH,17150.68
+Établissements Gabes Centrale,textile,120.5,medium,TOURNOI,163128.93
+Groupe Chimique Tunisien,chimie,980,large,MATCH,284992.21
+AFH,immobilier,92,medium,MATCH,40952.48
+Ste Ariana Plus,technologie,133.8,medium,MATCH,147109.32
+Compagnie Tunis du Nord,tourisme,42.6,small,MATCH,11344.04
+Ste Gafsa du Nord,construction,191.5,medium,MATCH,110130.05
+Ennakl,commerce,110,medium,TOURNOI,91624.55
+Entreprise Tunis Internationale,transport,43.9,small,TOURNOI,27994.84
+Office Gabes Centrale,assurance,92.4,medium,TOURNOI,80528.71
+Société Tunisienne Nabeul Express,énergie,11.0,small,MATCH,25365.68
+Entreprise Medenine Plus,agroalimentaire,34.7,small,MATCH,6722.4
+Société Tunisienne Gafsa Plus,énergie,94.9,medium,MATCH,131513.86
+SARL Gafsa du Sud,construction,719.9,large,MATCH,339462.76
+Tunis Re,assurance,120,medium,TOURNOI,106534.54
+SNA,agroalimentaire,93,medium,MATCH,96931.66
+Office Ariana Internationale,assurance,159.0,medium,MATCH,83817.94
+Compagnie Nabeul Moderne,énergie,38.7,small,TOURNOI,18474.7
+Entreprise Monastir Nationale,tourisme,511.3,large,TOURNOI,271755.11
+AETEC,technologie,45,small,MATCH,27887.43
+Groupe Sousse Moderne,construction,134.6,medium,MATCH,79505.61
+Société Tunisienne Ariana Pro,télécommunications,14.3,small,TOURNOI,24937.41
+Office Medenine du Nord,tourisme,181.5,medium,MATCH,94040.62
+Compagnie Gafsa Elite,industrie,669.6,large,MATCH,232722.69
+Ste Monastir Avancée,transport,48.1,small,TOURNOI,30575.34
+Établissements Nabeul Plus,technologie,184.3,medium,TOURNOI,104733.52
+Ste Monastir Elite,assurance,11.2,small,TOURNOI,42152.88
+General Leasing,leasing,58,small,TOURNOI,47276.81
+Groupe Ben Arous du Sud,agroalimentaire,151.3,medium,TOURNOI,194864.85
+Agence Nabeul Pro,tourisme,533.5,large,TOURNOI,187408.39
+Société Tunisienne Gabes Premium,industrie,25.2,small,MATCH,17549.33
+Groupe Sousse Moderne,construction,134.6,medium,TOURNOI,85101.51
+Office Gabes Internationale,énergie,690.1,large,TOURNOI,376629.03
+Compagnie Ben Arous de l'Ouest,construction,123.3,medium,MATCH,42047.62
+Société Tunisienne Bizerte Premium,immobilier,28.6,small,TOURNOI,31405.85
+Entreprise Ariana de l'Est,construction,18.3,small,TOURNOI,11730.04
+Office Gabes de l'Ouest,textile,176.4,medium,MATCH,54531.0
+SNA,agroalimentaire,93,medium,TOURNOI,129473.03
+SARL Ariana de l'Ouest,télécommunications,712.0,large,MATCH,247537.06
+Agence Kairouan du Sud,transport,9.4,small,TOURNOI,15571.48
+Ste Bizerte Plus,immobilier,117.2,medium,MATCH,40804.25
+SARL Ben Arous Centrale,technologie,157.6,medium,TOURNOI,120050.21
+SARL Nabeul Plus,énergie,23.1,small,TOURNOI,25006.48
+Société Tunisienne Bizerte Pro,textile,28.4,small,TOURNOI,15986.35
+Office Tunis du Nord,industrie,58.6,medium,TOURNOI,132770.4
+RNTA,agroalimentaire,741,large,MATCH,363703.02
+Établissements Sfax de l'Ouest,pharmacie,48.1,small,TOURNOI,31693.42
+Industries Bizerte Nationale,textile,248.3,large,TOURNOI,543049.81
+Société Tunisienne Bizerte Services,technologie,165.5,medium,MATCH,76351.28
+Établissements Monastir Plus,énergie,27.8,small,TOURNOI,27501.69
+Office Monastir du Sud,énergie,26.0,small,MATCH,13140.45
+Office Monastir Plus,agroalimentaire,16.3,small,TOURNOI,36947.87
+GAT Assurance,assurance,95,medium,TOURNOI,214442.86
+Entreprise Kairouan Moderne,tourisme,24.6,small,TOURNOI,29846.18
+Groupe Ariana Plus,pharmacie,28.2,small,TOURNOI,22674.82
+Office Bizerte du Sud,pharmacie,10.0,small,MATCH,10629.06
+Établissements Gabes Express,tourisme,39.8,small,MATCH,21046.39
+Délice Danone,produits laitiers,132,large,TOURNOI,253540.85
+Agence Nabeul du Nord,industrie,21.2,small,MATCH,14802.37
+SARL Sousse Moderne,tourisme,490.8,large,TOURNOI,364592.08
