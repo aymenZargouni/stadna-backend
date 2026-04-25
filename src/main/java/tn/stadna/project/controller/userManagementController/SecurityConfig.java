@@ -29,6 +29,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/error", "/error/**").permitAll()
+                        .requestMatchers("/uploads/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/users/login", "/api/users/register", "/api/users/login-face")
                         .permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/stadiums/**").permitAll()
