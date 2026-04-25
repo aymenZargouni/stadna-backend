@@ -1,6 +1,7 @@
 package tn.stadna.project.entities;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -19,7 +20,7 @@ public class StadiumLocation {
 
     @OneToOne
     @JoinColumn(name = "stadium_id", nullable = false, unique = true)
-    @JsonBackReference(value = "stadium-location")
+    @JsonIgnore
     private Stadium stadium;
 
     @Column(name = "latitude")

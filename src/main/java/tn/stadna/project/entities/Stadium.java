@@ -22,8 +22,6 @@ public class Stadium {
     private String location;
 
     @OneToOne(mappedBy = "stadium", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    @com.fasterxml.jackson.annotation.JsonUnwrapped
-    @com.fasterxml.jackson.annotation.JsonManagedReference(value = "stadium-location")
     private StadiumLocation stadiumLocation;
 
     @NotNull(message = "Capacity is required")
